@@ -1,0 +1,62 @@
+<img src="assets/icon.svg" width="64" height="64" alt="">
+
+# Pico_Park (rebuild)
+
+A from-scratch source-code rebuild of **PICO PARK** gameplay,
+reverse-engineered from the original `pico_park.exe` with
+[REA](https://github.com/morluto/rea) + Ghidra and reimplemented in
+C++17/SDL2. **93 stages** recovered from the Lua scripts embedded in
+the original binary, converted to data by `tools/convert_stages.py`.
+
+> ⚠️ Status: **paused** — see [`STATUS.md`](STATUS.md) for what is
+> done, what is verified, and the remaining TODO list, and
+> [`docs/REVERSE_ENGINEERING.md`](docs/REVERSE_ENGINEERING.md) for
+> the evidence trail. No original textures, audio or binaries are
+> included in this repo; graphics and sounds are procedural.
+
+## Build & run
+
+Requires a C++17 compiler and SDL2 development files
+(`sdl2-config` must be on PATH).
+
+```bash
+make            # build/pico-park-rebuild
+make run        # play
+make test       # headless smoke tests (--list + 3 selftests)
+```
+
+CLI modes:
+
+```bash
+./build/pico-park-rebuild --list
+./build/pico-park-rebuild --selftest stage_jump01 2 600
+./build/pico-park-rebuild --shot stage_jump01 shot.bmp
+```
+
+## Controls
+
+| Player | Move | Jump |
+|---|---|---|
+| P1 | `A` / `D` | `W` or `Space` |
+| P2 | `←` / `→` | `↑` |
+| P3 | `J` / `L` | `I` |
+| P4 | `KP4` / `KP6` | `KP8` |
+
+Gamepads 0/1 also control P1/P2. Menu: `↑`/`↓` select stage,
+`Tab` changes player count (1–4), `Enter` starts.
+In game: `R` restart, `N`/`P` next/previous stage, `Esc` menu,
+`M` mute.
+
+Goal: grab the key (if the stage has one) and get **every** player
+into the goal door. Coins are optional collectibles.
+
+## Layout
+
+- `src/main.cpp` — the whole game (engine, physics, SDL rendering)
+- `data/stages.txt` — 93 stages converted from the original Lua
+- `tools/extract_lua.py` — recover stage scripts from `pico_park.exe`
+- `tools/convert_stages.py` — Lua → `data/stages.txt` converter
+- `docs/REVERSE_ENGINEERING.md` — REA/Ghidra evidence & derivations
+- `STATUS.md` — what was done, what's verified, what's left (TODO)
+
+Created in DeepAI Code.

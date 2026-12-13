@@ -1,0 +1,24 @@
+# Build output
+build/
+*.bmp
+
+# Local scratch (REA/Ghidra temp root was pointed here once)
+.tmp/
+
+# Reverse-engineering working files: original game binary/assets and
+# bulk decompiler output are large and redistributable only by the
+# rights holder. Regenerate with tools/extract_lua.py and REA —
+# see docs/REVERSE_ENGINEERING.md.
+analysis/original/
+analysis/rea/
+analysis/rea/decompiled_all/
+analysis/rea/decompile-all.log
+analysis/rea/capabilities.log
+analysis/rea/doctor.log
+analysis/rea/analyze.log
+analysis/rea/inspect-*.log
+analysis/rea/strings.txt
+analysis/rea/embedded_runs.txt
+analysis/rea/lua_extracted/
+analysis/rea/lua_by_occurrence/
+analysis/rea/stage_common_candidate.lua
