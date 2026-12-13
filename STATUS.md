@@ -169,12 +169,8 @@ and what have to do things and update repo and git create repo for it".
   Rationale: don't redistribute Tecmo's binaries/assets; everything
   needed to regenerate the analysis from the user's own zip is in
   `docs/REVERSE_ENGINEERING.md` + `tools/`.
-- **GitHub remote: NOT created.** Checking/using `gh` auth was denied
-  by the permission system during the pause request. To publish:
-  `gh repo create pico-park --public --source=. --push` (or create an
-  empty repo on github.com and `git remote add origin … && git push`)
-  — needs the user's go-ahead/auth. Until then the commit exists
-  locally only.
+- **GitHub remote: published.** `gh repo create` succeeded:
+  https://github.com/sudu-mahaththaya/pico-park (`git@github.com:sudu-mahaththaya/pico-park.git`, `main` pushed and tracking `origin/main`).
 
 ## How to resume
 
