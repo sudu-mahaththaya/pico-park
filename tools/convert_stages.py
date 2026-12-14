@@ -241,7 +241,9 @@ def main():
                 f.write(" ".join(str(c) for c in row) + "\n")
             f.write(f"ACTORS {len(s['actors'])}\n")
             for cls, aid, x, y, args in s["actors"]:
-                f.write(f"A {cls} {aid} {x:g} {y:g} {args}\n")
+                # '-' marks an empty id so whitespace tokenisation in the
+                # loader cannot shift x/y (Coin/Key/PushBox/... have no id)
+                f.write(f"A {cls} {aid if aid else '-'} {x:g} {y:g} {args}\n")
             f.write("END\n")
     print(f"converted {len(converted)} stages -> {OUT}")
     for s in converted: print(" OK ", s["name"], "type", s["type"], f"{s['w']}x{s['h']}", "actors", len(s["actors"]))

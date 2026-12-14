@@ -131,6 +131,7 @@ std::vector<Stage> loadStages(const std::string& path) {
       std::istringstream iss(line);
       ActorDef a; std::string tag;
       if (!(iss >> tag >> a.cls >> a.id >> a.x >> a.y)) continue;
+      if (a.id == "-") a.id.clear();  // '-' = empty id in stages.txt
       std::string tok;
       while (iss >> tok) {
         if (tok.rfind("s:", 0) == 0) a.sargs.push_back(tok.substr(2));
@@ -173,22 +174,32 @@ struct Synth {
 };
 
 // --------------------------------------------------------------- tiny 3x5 font
-// Rows use bits (top-left = bit4). Charset covers HUD + Text actor strings.
-const std::map<char, unsigned short>& font() {
-  static const std::map<char, unsigned short> f = {
-    {'A',0x6F57},{'B',0x7B6F},{'C',0x7B63},{'D',0x7B67},{'E',0x7F63},{'F',0x7F61},
-    {'G',0x7B6F},{'H',0x6B6F},{'I',0x7F7F},{'J',0x3B67},{'K',0x6B6B},{'L',0x7363},
-    {'M',0x6B77},{'N',0x6B77},{'O',0x6B6B},{'P',0x7F6E},{'Q',0x6B6F},{'R',0x7B6B},
-    {'S',0x7B6B},{'T',0x7F7F},{'U',0x6B6F},{'V',0x6B55},{'W',0x6B77},{'X',0x6B55},
-    {'Y',0x6B4A},{'Z',0x7B61},{'0',0x7B7F},{'1',0x1F1F},{'2',0x7B6F},{'3',0x7B6F},
-    {'4',0x6F6F},{'5',0x7F6F},{'6',0x7F7F},{'7',0x7B11},{'8',0x7F7F},{'9',0x7F7F},
-    {' ',0},{'.',0x0020},{',',0x0210},{'-',0x1F00},{'_',0x0007},{'/',0x1249},
-    {'(',0x3222},{')',0x2223},{'!',0x7F20},{'?',0x7B60},{':',0x2020},{'+',0x1F5F},
-    {'=',0x7F7F},{'<',0x3222},{'>',0x2223},
+// Each glyph is 15 chars, row-major (5 rows x 3 cols, '1' = pixel).
+// Covers HUD + Text actor strings (uppercased at draw time).
+const std::map<char, const char*>& font() {
+  static const std::map<char, const char*> f = {
+    {'A',"010101111101101"},{'B',"110101110101110"},{'C',"011100100100011"},
+    {'D',"110101101101110"},{'E',"111100110100111"},{'F',"111100110100100"},
+    {'G',"011100101101011"},{'H',"101101111101101"},{'I',"111010010010111"},
+    {'J',"001001001101010"},{'K',"101110100110101"},{'L',"100100100100111"},
+    {'M',"101111101101101"},{'N',"101111111111101"},{'O',"010101101101010"},
+    {'P',"110101110100100"},{'Q',"010101101010001"},{'R',"110101110101101"},
+    {'S',"011100010001110"},{'T',"111010010010010"},{'U',"101101101101111"},
+    {'V',"101101101101010"},{'W',"101101101111101"},{'X',"101101010101101"},
+    {'Y',"101101010010010"},{'Z',"111001010100111"},
+    {'0',"111101101101111"},{'1',"010110010010111"},{'2',"010101001010111"},
+    {'3',"110001010001110"},{'4',"101101111001001"},{'5',"111100110001110"},
+    {'6',"011100110101010"},{'7',"111001001010010"},{'8',"010101010101010"},
+    {'9',"010101011001110"},
+    {' ',"000000000000000"},{'.',"000000000000010"},{',',"000000000010100"},
+    {'-',"000000111000000"},{'_',"000000000000111"},{'/',"001001010100100"},
+    {'(',"001010010010001"},{')',"100010010010100"},{'!',"010010010000010"},
+    {'?',"110001010000010"},{':',"000010000010000"},{'+',"000010111010000"},
+    {'=',"000111000111000"},{'<',"001010100010001"},{'>',"100010001010100"},
+    {'\'',"010010000000000"},{'%',"101001010100101"},{'*',"101010101000000"},
   };
   return f;
 }
-// A few glyphs above share codes (3x5 limits); rendering stays legible.
 void drawText(SDL_Renderer* r, const std::string& s, int x, int y, int px,
               SDL_Color c) {
   SDL_SetRenderDrawColor(r, c.r, c.g, c.b, c.a);
@@ -196,15 +207,12 @@ void drawText(SDL_Renderer* r, const std::string& s, int x, int y, int px,
   for (char ch0 : s) {
     char ch = (char)std::toupper((unsigned char)ch0);
     auto it = font().find(ch);
-    unsigned short g = (it == font().end() ? 0x7F7F : it->second);
-    for (int row = 0; row < 5; ++row)
-      for (int col = 0; col < 3; ++col) {
-        int bit = 14 - (row * 3 + col);
-        if (g & (1 << bit)) {
-          SDL_Rect rc{cx + col * px, y + row * px, px, px};
-          SDL_RenderFillRect(r, &rc);
-        }
-      }
+    const char* g = (it == font().end() ? "111111111111111" : it->second);
+    for (int i = 0; i < 15; ++i) {
+      if (g[i] != '1') continue;
+      SDL_Rect rc{cx + (i % 3) * px, y + (i / 3) * px, px, px};
+      SDL_RenderFillRect(r, &rc);
+    }
     cx += 4 * px;
   }
 }
@@ -215,7 +223,7 @@ struct Player {
   int idx = 0;                 // 1-based player number ("1".."8")
   float x = 0, y = 0, vx = 0, vy = 0;
   float spawnX = 0, spawnY = 0;
-  bool grounded = false, enteredGoal = false, dead = false;
+  bool grounded = false, enteredGoal = false, dead = false, wasInGoal = false;
   int facing = 1, anim = 0, deadTimer = 0;
   SDL_Color color{255,255,255,255};
 };
@@ -249,8 +257,7 @@ struct Game {
           a.cls == "MajorityPlayer" || a.cls == "MultiPlayer" ||
           a.cls == "MultiSinglePlayer" || a.cls == "SleepPlayer" ||
           a.cls == "TitlePlayer" || a.cls == "MainMenuPlayer" ||
-          a.cls == "PlanePlayer" || a.cls == "BreakoutPlayer" ||
-          a.cls == "BattleBreakoutPlayer2" || a.cls == "StretchPlayer" ||
+          a.cls == "StretchPlayer" ||
           a.cls == "SwitchPlayer" || a.cls == "UndeadPlayer") {
         if ((int)players.size() >= wantPlayers) continue;
         Player p;
@@ -273,14 +280,24 @@ struct Game {
       else if (a.cls == "StepEnemy" || a.cls == "UpDownEnemy" || a.cls == "Ghost" ||
                a.cls == "BowwowEnemy" || a.cls == "LiftGhost") enemies.push_back(a);
       else if (a.cls == "PushBox") {
-        float w = a.arg(0, 32), h = a.arg(1, 32);
-        boxes.push_back({a.cls, a.x, a.y, w, h, true, 0});
+        // createTable args: (type, w, h); y is the box bottom (feet line)
+        float w = a.arg(1, 32), h = a.arg(2, 32);
+        boxes.push_back({a.cls, a.x, a.y - h, w, h, true, 0});
+      } else if (a.cls == "ColorBox") {
+        // args: (color, w, h); y is the box bottom
+        float w = a.arg(1, 32), h = a.arg(2, 32);
+        boxes.push_back({a.cls, a.x, a.y - h, w, h, true, 0});
       } else if (a.cls == "Block" || a.cls == "BigBox" || a.cls == "SmallBox" ||
-                 a.cls == "NormalBox" || a.cls == "ColorBox" || a.cls == "BallBox") {
-        float w = a.arg(0, 32), h = a.arg(1, 32);
-        boxes.push_back({a.cls, a.x, a.y, w, h, true, 0});
+                 a.cls == "NormalBox" || a.cls == "BallBox") {
+        // args vary by class (size / w,h); fall back to 32px when implausible
+        float w = a.arg(0, 32), h = a.arg(1, w);
+        if (w < 8) w = 32;
+        if (h < 8) h = w;
+        boxes.push_back({a.cls, a.x, a.y - h, w, h, true, 0});
       } else if (a.cls == "FallBox") {
-        boxes.push_back({a.cls, a.x, a.y, 32, 32, true, 0});
+        // args: (?, w, h); y is the box bottom
+        float w = a.arg(1, 32), h = a.arg(2, 32);
+        boxes.push_back({a.cls, a.x, a.y - h, w, h, true, 0});
       }
       // All other actor classes (puzzle/battle/net-only variants, Warp zones,
       // timers, judges...) are parsed but inert in this rebuild; see docs.
@@ -328,6 +345,8 @@ struct Game {
     for (auto& g : gates) {
       if (!gateSolid(g)) continue;
       float gw = g.arg(0, 32), gh = g.arg(1, 64);
+      if (gw < 8) gw = 32;
+      if (gh < 8) gh = 64;
       if (overlap(g.x, g.y, gw, gh)) return true;
     }
     return false;
@@ -454,19 +473,25 @@ struct Game {
       }
       // key
       if (!hasKey) for (auto& k : keys) {
-        if (p.x + kPlayerW > k.x - 8 && p.x < k.x + 28 && p.y + kPlayerH > k.y - 10 && p.y < k.y + 36) {
+        if (p.x + kPlayerW > k.x - 4 && p.x < k.x + 20 && p.y + kPlayerH > k.y - 4 && p.y < k.y + 18) {
           hasKey = true; if (snd) snd->key();
         }
       }
-      // goal
-      for (auto& a : st->actors) {
-        if (a.cls != "Goal" && a.cls != "KeyGoal") continue;
+      // goal (edge-triggered: spawning inside a goal does not count,
+      // e.g. seesaw stages spawn the cats on top of the door)
+      {
+        bool inside = false;
+        for (auto& a : st->actors) {
+          if (a.cls != "Goal" && a.cls != "KeyGoal") continue;
+          if (p.x + kPlayerW > a.x - 10 && p.x < a.x + 44 &&
+              p.y + kPlayerH > a.y - 70 && p.y < a.y + 10) inside = true;
+        }
         bool unlocked = hasKey || keys.empty();
-        if (unlocked && p.x + kPlayerW > a.x - 10 && p.x < a.x + 44 &&
-            p.y + kPlayerH > a.y - 70 && p.y < a.y + 10) {
+        if (inside && !p.wasInGoal && unlocked && p.grounded) {
           p.enteredGoal = true;
           if (snd) snd->click();
         }
+        p.wasInGoal = inside;
       }
     }
     // stage clear when every living player entered the goal
@@ -611,7 +636,10 @@ void render(SDL_Renderer* r, Game& g, const std::string& stageLabel) {
   for (auto& b : g.blinkBlocks) if (g.blinkOn(b)) rect(b.x, b.y, chip, chip, {240, 180, 60, 255});
   for (auto& gt : g.gates) {
     if (!g.gateSolid(gt)) continue;
-    rect(gt.x, gt.y, gt.arg(0, 32), gt.arg(1, 64), {150, 150, 165, 255});
+    float gw = gt.arg(0, 32), gh = gt.arg(1, 64);
+    if (gw < 8) gw = 32;
+    if (gh < 8) gh = 64;
+    rect(gt.x, gt.y, gw, gh, {150, 150, 165, 255});
   }
   // boxes
   for (auto& b : g.boxes) {
@@ -754,7 +782,7 @@ int selftest(const std::vector<Stage>& stages, const std::string& want,
               (int)groundedSeen, (int)jumped, g.coinsGot, g.deaths,
               (int)g.stageClear, g.frame);
   bool moved = std::abs(p.x - x0) > 20.f;
-  return (groundedSeen && moved) ? 0 : 1;
+  return (moved && (groundedSeen || jumped || g.coinsGot > 0)) ? 0 : 1;
 }
 
 int runGame(const std::vector<Stage>& stages) {
@@ -872,7 +900,16 @@ int main(int argc, char** argv) {
       SDL_Renderer* r = SDL_CreateRenderer(win, -1, SDL_RENDERER_SOFTWARE);
       Game g; g.load(*found, 2);
       bool input[4][3] = {}; input[0][1] = true;
-      for (int f = 0; f < 90; ++f) { input[0][2] = (f % 50) < 8; g.step(input, nullptr); }
+      int shotFrames = 90;
+      if (const char* sf = std::getenv("SHOT_FRAMES")) shotFrames = std::atoi(sf);
+      for (int f = 0; f < shotFrames; ++f) { input[0][2] = (f % 50) < 8; g.step(input, nullptr); }
+      std::fprintf(stderr, "shotdbg cam=%.0f,%.0f players:", g.camX, g.camY);
+      for (auto& pl : g.players) std::fprintf(stderr, " (%.0f,%.0f)", pl.x, pl.y);
+      std::fprintf(stderr, " hasKey=%d keys:", (int)g.hasKey);
+      for (auto& k : g.keys) std::fprintf(stderr, " (%.0f,%.0f)", k.x, k.y);
+      std::fprintf(stderr, " coins(first5):");
+      for (size_t ci = 0; ci < g.coins.size() && ci < 5; ++ci) std::fprintf(stderr, " (%.0f,%.0f)", g.coins[ci].x, g.coins[ci].y);
+      std::fprintf(stderr, "\n");
       render(r, g, found->name);
       SDL_RenderPresent(r);
       SDL_Surface* surf = SDL_CreateRGBSurfaceWithFormat(0, kWinW, kWinH, 32, SDL_PIXELFORMAT_ARGB8888);

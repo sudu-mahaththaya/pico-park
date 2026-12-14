@@ -1,7 +1,8 @@
-# Status — paused
+# Status — work resumed
 
-Last updated: when the user said "pause work for now and save what did
-and what have to do things and update repo and git create repo for it".
+Last updated: on resume ("start work again") — visual/font fixes,
+empty-id coordinate bug, box-arg formats, goal edge-trigger;
+selftest sweep 77/93 pass (16 documented unsupported variants).
 
 ## Goal (original request)
 
@@ -97,29 +98,48 @@ and what have to do things and update repo and git create repo for it".
 - `make` builds clean (only benign warnings expected).
 - `make test`: `--list` OK; selftests pass for `stage_jump01`,
   `stage_push01`, `stage_coin01` (player moves, jumps, stays grounded).
-- Full sweep over all 93 type-1 stages (`--selftest <stage> 2 240`):
-  all pass except `stage_darkness02` (bot falls/dies repeatedly —
-  darkness mechanic not implemented, see TODO) and the menu stages
-  (`stage_title`, `stage_main_menu`, `stage_main_menu_net`,
-  `stage_online_menu`, `stage_ending_net`, `stage_lobby_menu`) which
-  spawn no `Player` actor by design (and are excluded from the menu).
+- Full sweep over all 93 type-1 stages (`--selftest <stage> 2 240`),
+  re-run after the resume fixes below: **77 pass**. The 16 failures
+  are all documented unsupported variants, not regressions:
+  breakout/plane/battle-breakout stages (`stage_breakout00-03`,
+  `stage_plane01/02`, `stage_el_plane`, `stage_battle02`,
+  `stage_battle_region` — their player classes are separate
+  minigames and are no longer spawned as platformer cats), net/menu
+  stages (`stage_title`, `stage_main_menu*`, `stage_online_menu`,
+  `stage_ending_net`, `stage_lobby_menu`), and `stage_darkness02`
+  (darkness-lift mechanic not implemented; bot falls/dies).
 - GUI loop smoke-tested headless: ran 3 s under
   `SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy` with no crash
   (killed by timeout as expected — it is an infinite game loop).
-- Visual screenshot check **done at pause time** (after fixing
-  `--shot` to use `SDL_RenderReadPixels` — SDL2's `SDL_SaveBMP`
-  takes a surface, not a renderer): `stage_jump01` renders cats,
-  floor and wall correctly, but the HUD's 3×5 bitmap font glyphs
-  collide/garble (several letters share codes in the font table) and
-  a yellow actor (key?) overlaps the HUD at the top — fix font table
-  and check that actor's camera-relative position on resume.
+- Visual screenshot check done at pause time, then **completed on
+  resume** (`--shot stage_jump01/stage_coin00/stage_push01`):
+  - `--shot` uses `SDL_RenderReadPixels` (SDL2 `SDL_SaveBMP` takes a
+    surface, not a renderer). `SHOT_FRAMES` env var controls how
+    many physics frames run before capture; a `shotdbg` line prints
+    camera/player/key/coin coords to stderr.
+  - HUD 3×5 font rewritten with explicit per-glyph strings — legible.
+  - **Root cause of the "yellow actor over the HUD" bug found:**
+    actors with an *empty id* (`Coin`, `Key`, `PushBox`, `FallBox`,
+    `JumpStand`, …) collapsed in `stages.txt` (two spaces), so the
+    loader shifted `x/y` onto the id/args (coins drawn at y=1, keys
+    at y=0). Fixed end-to-end: converter emits `-` for empty id,
+    loader maps `-` back to empty. `stage_coin01` bot now collects
+    20 coins (was 0).
+  - Box arg formats corrected from the scripts: `PushBox` =
+    (type,w,h), `ColorBox` = (color,w,h), `FallBox` = (?,w,h), and
+    box `y` is the *bottom* (feet line), like players. Gate
+    w/h fall back to 32×64 when the script args are scale factors.
+  - Goal entry is now edge-triggered + grounded-only (seesaw stages
+    spawn cats on the door; they previously cleared on frame 1-2),
+    and key pickup is a tight box around the key item.
+    `BreakoutPlayer`/`PlanePlayer`/`BattleBreakoutPlayer2` are no
+    longer spawned as platformer cats (separate minigame variants).
 
 ## What remains to do (TODO, in suggested order)
 
-1. **Visual check (partially done)** — `stage_jump01` screenshot
-   verified at pause time (see §5): fix the garbled HUD bitmap font
-   and the yellow actor overlapping the HUD; also screenshot
-   `stage_coin00` and `stage_push01`.
+1. ~~Visual check~~ **done on resume** (see §5): font rewritten,
+   empty-id coordinate bug fixed, box/gate formats corrected,
+   screenshots verified for jump01/coin00/push01.
 2. **Playability pass on real stages** — actually play (or script-bot)
    a few ACTION stages end-to-end (jump01→jump07, coin01/02, push01/02):
    verify key→goal flow, switch→bridge wiring, spring heights vs.
@@ -154,14 +174,11 @@ and what have to do things and update repo and git create repo for it".
 8. Optional: Windows build notes (original was MSVC + DirectX9;
    SDL2/CMake instead), packaging, icon already in `assets/icon.svg`.
 
-## Git / repo state at pause
+## Git / repo state
 
-- This directory **is** a git repo (DeepAI Code created it, branch
-  `main`, initially no commits). At pause time the first commit was
-  created containing: `README.md`, `STATUS.md`,
-  `docs/REVERSE_ENGINEERING.md`, `Makefile`, `.gitignore`,
-  `src/main.cpp`, `tools/convert_stages.py`, `tools/extract_lua.py`,
-  `data/stages.txt`, `assets/icon.svg`.
+- This directory **is** a git repo (branch `main`). Published commits:
+  `332851c` (initial rebuild), `42baa84` (record GitHub publication),
+  plus the resume fixes described in §5.
 - Deliberately **git-ignored** (kept on disk, not committed):
   `analysis/original/` (76 MB: original exe/font/save — copyrighted,
   large), `analysis/rea/decompiled_all/` (102 MB Ghidra output),

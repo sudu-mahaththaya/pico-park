@@ -15,7 +15,7 @@ MAP
 ACTORS 3
 A WarpGunPlayer 1 300 100 0
 A Player 2 200 400 0
-A JumpStand  380 432 -15
+A JumpStand - 380 432 -15
 END
 STAGE stage_auto_scroll01 1 0 1 1.5 -17 67 10 48
 MAP
@@ -38,18 +38,18 @@ A Player 5 300 432 0
 A Player 6 350 432 0
 A Player 7 400 432 0
 A Player 8 450 432 0
-A Rect  1244 248 104 56
-A WeightedLift  712 336 -206.4 100 0 0 0 -0.07
-A ColorBox  1824 432 0 106 48
-A ColorBox  1840 384 1 106 48
-A ColorBox  1856 336 2 106 48
-A ColorBox  1872 288 3 106 48
-A ColorBox  1888 240 4 106 48
-A ColorBox  1904 192 5 106 48
-A ColorBox  1920 144 6 106 48
-A ColorBox  1938 96 7 106 48
-A Key  2112 96 0
-A Goal  2928 146 
+A Rect - 1244 248 104 56
+A WeightedLift - 712 336 -206.4 100 0 0 0 -0.07
+A ColorBox - 1824 432 0 106 48
+A ColorBox - 1840 384 1 106 48
+A ColorBox - 1856 336 2 106 48
+A ColorBox - 1872 288 3 106 48
+A ColorBox - 1888 240 4 106 48
+A ColorBox - 1904 192 5 106 48
+A ColorBox - 1920 144 6 106 48
+A ColorBox - 1938 96 7 106 48
+A Key - 2112 96 0
+A Goal - 2928 146 
 END
 STAGE stage_auto_scroll02 1 1 1 1.5 -17 95 10 48
 MAP
@@ -72,17 +72,17 @@ A Player 5 300 432 0
 A Player 6 350 432 0
 A Player 7 400 432 0
 A Player 8 450 432 0
-A Text  3000 100 s:THANK YOU 100
-A Rect  902.4 528 48 96
-A Rect  1756.8 528 96 96
-A Bridge  1776 432 20 -1 0
+A Text - 3000 100 s:THANK YOU 100
+A Rect - 902.4 528 48 96
+A Rect - 1756.8 528 96 96
+A Bridge - 1776 432 20 -1 0
 A Switch Bridge 2064 434 
-A JumpStand  2112 432 -18
-A Key  2208 96 0
-A DeadSwitch  3936 290 
-A Goal  4320 290 
-A StepEnemy  2880 240 -1
-A StepEnemy  3072 240 -1
+A JumpStand - 2112 432 -18
+A Key - 2208 96 0
+A DeadSwitch - 3936 290 
+A Goal - 4320 290 
+A StepEnemy - 2880 240 -1
+A StepEnemy - 3072 240 -1
 END
 STAGE stage_battle00 1 0 1 1 -17 40 23 32
 MAP
@@ -120,10 +120,10 @@ A Player 7 855 648 1
 A Player 8 425 648 0
 A Player 9 915 648 1
 A Player 10 365 648 0
-A BlinkBlock  624 576 0
+A BlinkBlock - 624 576 0
 A SwitchTimer HeightJudge 640 60 20
-A HeightJudge  0 0 
-A Text  640 240 s:WINNER IS HIGHEST
+A HeightJudge - 0 0 
+A Text - 640 240 s:WINNER IS HIGHEST
 END
 STAGE stage_battle02 1 0 1 1 -17 40 23 32
 MAP
@@ -162,7 +162,7 @@ A BattleBreakoutPlayer2 8 960 636 1
 A BattleBreakoutPlayer2 9 230 636 0
 A BattleBreakoutPlayer2 10 1050 636 1
 A SwitchTimer TerritoryBallJudge 640 60 30
-A TerritoryBallJudge  0 0 
+A TerritoryBallJudge - 0 0 
 END
 STAGE stage_battle_height 1 0 1 1.5 -17 18 10 48
 MAP
@@ -185,10 +185,10 @@ A Player 5 626.667 432 1
 A Player 6 226.667 432 0
 A Player 7 701.667 432 1
 A Player 8 151.667 432 0
-A BlinkBlock  402.667 336 0
+A BlinkBlock - 402.667 336 0
 A SwitchTimer HeightJudge 426.667 60 10
-A HeightJudge  0 0 
-A Text  426.667 200 s:JUMP HIGHEST TO WIN 0 0 0 0 1
+A HeightJudge - 0 0 
+A Text - 426.667 200 s:JUMP HIGHEST TO WIN 0 0 0 0 1
 END
 STAGE stage_battle_height_many 1 0 1 1 -17 40 23 32
 MAP
@@ -226,10 +226,10 @@ A Player 7 855 648 1
 A Player 8 425 648 0
 A Player 9 915 648 1
 A Player 10 365 648 0
-A BlinkBlock  624 576 0
+A BlinkBlock - 624 576 0
 A SwitchTimer HeightJudge 640 80 10
-A HeightJudge  0 0 
-A Text  640 240 s:WINNER IS HIGHEST
+A HeightJudge - 0 0 
+A Text - 640 240 s:WINNER IS HIGHEST
 END
 STAGE stage_battle_jump 1 0 1 1.5 -17 27 15 32
 MAP
@@ -257,8 +257,8 @@ A DeadBallPitcher 1 262.4 110 270 5
 A DeadBallPitcher 2 539.2 110 270 5
 A DeadBallPitcher 3 262.4 280.88 270 5
 A DeadBallPitcher 4 539.2 280.88 270 5
-A BattleJumpJudge  426.667 60 s:DeadBallPitcher 0 0.8 1.2
-A Watch  36 60 46
+A BattleJumpJudge - 426.667 60 s:DeadBallPitcher 0 0.8 1.2
+A Watch - 36 60 46
 END
 STAGE stage_battle_region 1 0 1 1 -17 40 23 32
 MAP
@@ -295,7 +295,7 @@ A BattleBreakoutPlayer2 6 870 672 1
 A BattleBreakoutPlayer2 7 320 672 0
 A BattleBreakoutPlayer2 8 960 672 1
 A SwitchTimer TerritoryBallJudge 640 60 30
-A TerritoryBallJudge  0 0 
+A TerritoryBallJudge - 0 0 
 END
 STAGE stage_battle_stopwatch 1 0 1 1.5 -17 18 10 48
 MAP
@@ -314,7 +314,7 @@ A Player 1 291.667 432 0
 A Player 2 471.667 432 0
 A Player 3 111.667 432 0
 A Player 4 651.667 432 0
-A StopWatchJudge  426.667 80 s:StopWatch
+A StopWatchJudge - 426.667 80 s:StopWatch
 A StopWatch 1 336.667 264 10 s:StopWatchJudge 0 1
 A StopWatch 2 516.667 264 10 s:StopWatchJudge 1 1
 A StopWatch 3 156.667 264 10 s:StopWatchJudge 2 1
@@ -358,7 +358,7 @@ A Player 5 295 672 0
 A Player 6 895 384 0
 A Player 7 295 384 0
 A Player 8 895 672 0
-A StopWatchJudge  640 80 s:StopWatch
+A StopWatchJudge - 640 80 s:StopWatch
 A StopWatch 1 540 480 10 s:StopWatchJudge 0 1
 A StopWatch 2 740 480 10 s:StopWatchJudge 1 1
 A StopWatch 3 540 224 10 s:StopWatchJudge 2 1
@@ -375,8 +375,8 @@ A Switch StopWatch5 350 674
 A Switch StopWatch6 950 386 
 A Switch StopWatch7 350 386 
 A Switch StopWatch8 950 674 
-A JumpStand  64 674 -20
-A Watch  36 60 46
+A JumpStand - 64 674 -20
+A Watch - 36 60 46
 END
 STAGE stage_big_and_small 1 1 1 1.5 -17 47 14 48
 MAP
@@ -403,17 +403,17 @@ A Player 5 300 432 0
 A Player 6 350 432 0
 A Player 7 400 432 0
 A Player 8 450 432 0
-A ScaleSwitch  576 434 -0.015
-A ScaleSwitch  768 434 0.015
-A Rect  1008 408 48 384
-A ScaleSwitch  1296 434 -0.015
-A ScaleSwitch  1488 434 0.015
+A ScaleSwitch - 576 434 -0.015
+A ScaleSwitch - 768 434 0.015
+A Rect - 1008 408 48 384
+A ScaleSwitch - 1296 434 -0.015
+A ScaleSwitch - 1488 434 0.015
 A Gate 1 1728 432 7 0 -1 30
-A Rect  1728 278 432 38
-A Rect  1728 220 48 240
-A PushBox  2064 240 -1 47 192
-A Key  1824 144 
-A Goal  1824 434 
+A Rect - 1728 278 432 38
+A Rect - 1728 220 48 240
+A PushBox - 2064 240 -1 47 192
+A Key - 1824 144 
+A Goal - 1824 434 
 A Switch Gate 2208 624 0 0 s:Gate1
 END
 STAGE stage_bound00 1 0 1 1 -17 40 23 32
@@ -452,10 +452,10 @@ A Player 7 650 636 0
 A Player 8 700 636 0
 A Player 9 750 636 0
 A Player 10 800 636 0
-A BoundBallPitcher  1180 446 270 120 90 72 63 54 49 46 43 40
-A BallBox  64 672 0
-A Goal  1150 674 
-A Watch  36 60 46
+A BoundBallPitcher - 1180 446 270 120 90 72 63 54 49 46 43 40
+A BallBox - 64 672 0
+A Goal - 1150 674 
+A Watch - 36 60 46
 END
 STAGE stage_bound01 1 0 1 1 -17 40 23 32
 MAP
@@ -493,10 +493,10 @@ A Player 7 650 671 0
 A Player 8 700 671 0
 A Player 9 750 671 0
 A Player 10 800 671 0
-A BoundBallPitcher  1185 190 270 31.6 33 35.5 40 54 49 45 43 40
-A BallBox  64 671 0
-A Goal  1150 674 
-A Watch  36 60 46
+A BoundBallPitcher - 1185 190 270 31.6 33 35.5 40 54 49 45 43 40
+A BallBox - 64 671 0
+A Goal - 1150 674 
+A Watch - 36 60 46
 END
 STAGE stage_bound01_many 1 0 1 1 -17 40 23 32
 MAP
@@ -534,10 +534,10 @@ A Player 7 650 671 0
 A Player 8 700 671 0
 A Player 9 750 671 0
 A Player 10 800 671 0
-A BoundBallPitcher  1190 446 270 120 90 72 63 54 49 45 43 40
-A BallBox  64 671 0
-A Goal  1150 674 
-A Watch  36 60 46
+A BoundBallPitcher - 1190 446 270 120 90 72 63 54 49 45 43 40
+A BallBox - 64 671 0
+A Goal - 1150 674 
+A Watch - 36 60 46
 END
 STAGE stage_bound01_net_many 1 0 1 1 -17 40 23 32
 MAP
@@ -575,10 +575,10 @@ A Player 7 650 671 0
 A Player 8 700 671 0
 A Player 9 750 671 0
 A Player 10 800 671 0
-A BoundBallPitcher  1185 446 270 120 90 72 43 39 35 31 43 40
-A BallBox  64 671 0
-A Goal  1150 674 
-A Watch  36 60 46
+A BoundBallPitcher - 1185 446 270 120 90 72 43 39 35 31 43 40
+A BallBox - 64 671 0
+A Goal - 1150 674 
+A Watch - 36 60 46
 END
 STAGE stage_bowwow01 1 1 1 1.5 -17 25 17 48
 MAP
@@ -608,8 +608,8 @@ A Player 5 300 432 0
 A Player 6 350 432 0
 A Player 7 400 432 0
 A Player 8 450 432 0
-A Key  768 384 0
-A Goal  1056 434 
+A Key - 768 384 0
+A Goal - 1056 434 
 A BowwowEnemy 1 768 280 10
 END
 STAGE stage_breakout00 1 0 1 1 -17 40 23 32
@@ -646,9 +646,9 @@ A BreakoutPlayer 5 415 636 0
 A BreakoutPlayer 6 865 636 1
 A BreakoutPlayer 7 325 636 0
 A BreakoutPlayer 8 955 636 1
-A BreakoutKey  624 600 0
-A Goal  624 738 0
-A Watch  36 60 46
+A BreakoutKey - 624 600 0
+A Goal - 624 738 0
+A Watch - 36 60 46
 END
 STAGE stage_breakout01 1 0 1 1 -17 40 23 32
 MAP
@@ -684,10 +684,10 @@ A BreakoutPlayer 5 402 672 0
 A BreakoutPlayer 6 878 672 1
 A BreakoutPlayer 7 306 672 0
 A BreakoutPlayer 8 974 672 1
-A BreakoutKey  640 576 0
-A BreakoutSyncArea  0 0 0
-A Goal  640 674 0
-A Watch  36 60 46
+A BreakoutKey - 640 576 0
+A BreakoutSyncArea - 0 0 0
+A Goal - 640 674 0
+A Watch - 36 60 46
 END
 STAGE stage_breakout02 1 0 1 1 -17 40 23 32
 MAP
@@ -723,10 +723,10 @@ A BreakoutPlayer 5 402 672 0
 A BreakoutPlayer 6 878 672 1
 A BreakoutPlayer 7 306 672 0
 A BreakoutPlayer 8 974 672 1
-A BreakoutKey  640 576 0
-A BreakoutSyncArea  0 0 0
-A Goal  640 674 0
-A Watch  36 60 46
+A BreakoutKey - 640 576 0
+A BreakoutSyncArea - 0 0 0
+A Goal - 640 674 0
+A Watch - 36 60 46
 END
 STAGE stage_breakout03 1 1 1 1.5 -17 37 10 48
 MAP
@@ -750,7 +750,7 @@ A BreakoutPlayer 6 456 384 0
 A BreakoutPlayer 7 528 384 0
 A BreakoutPlayer 8 600 384 0
 A Key 6 1104 336 0
-A BreakoutSyncArea  0 0 0
+A BreakoutSyncArea - 0 0 0
 A Goal 6 1632 434 0
 END
 STAGE stage_coin00 1 0 1 1 -24 40 23 32
@@ -787,88 +787,88 @@ A Player 5 306 220 0
 A Player 6 978 220 1
 A Player 7 178 220 0
 A Player 8 1106 220 1
-A Key  640 534 -16 0 1
-A RetryTimer  640 60 64 -2
-A Goal  640 674 0
+A Key - 640 534 -16 0 1
+A RetryTimer - 640 60 64 -2
+A Goal - 640 674 0
 A BlinkBlock 0 480 160 
 A BlinkBlock 0 736 160 
-A CoinObserver  0 0 
-A Coin  50 330 1
-A Coin  178 330 1
-A Coin  306 330 1
-A Coin  434 330 1
-A Coin  562 330 1
-A Coin  690 330 1
-A Coin  818 330 1
-A Coin  946 330 1
-A Coin  1074 330 1
-A Coin  1202 330 1
-A Coin  114 410 1
-A Coin  242 410 1
-A Coin  370 410 1
-A Coin  498 410 1
-A Coin  626 410 1
-A Coin  754 410 1
-A Coin  882 410 1
-A Coin  1010 410 1
-A Coin  1138 410 1
-A Coin  50 490 1
-A Coin  178 490 1
-A Coin  306 490 1
-A Coin  434 490 1
-A Coin  562 490 1
-A Coin  690 490 1
-A Coin  818 490 1
-A Coin  946 490 1
-A Coin  1074 490 1
-A Coin  1202 490 1
-A Coin  114 570 1
-A Coin  242 570 1
-A Coin  370 570 1
-A Coin  498 570 1
-A Coin  626 570 1
-A Coin  754 570 1
-A Coin  882 570 1
-A Coin  1010 570 1
-A Coin  1138 570 1
-A Coin  210 100 1
-A Coin  274 100 1
-A Coin  338 100 1
-A Coin  402 100 1
-A Coin  882 100 1
-A Coin  946 100 1
-A Coin  1010 100 1
-A Coin  1074 100 1
-A Coin  50 150 1
-A Coin  114 150 1
-A Coin  512 150 1
-A Coin  640 150 1
-A Coin  768 150 1
-A Coin  1166 150 1
-A Coin  1230 150 1
-A JumpStand  50 674 -24
-A JumpStand  100 674 -24
-A JumpStand  150 674 -24
-A JumpStand  200 674 -24
-A JumpStand  250 674 -24
-A JumpStand  300 674 -24
-A JumpStand  350 674 -24
-A JumpStand  400 674 -24
-A JumpStand  450 674 -24
-A JumpStand  500 674 -24
-A JumpStand  550 674 -24
-A JumpStand  1230 674 -24
-A JumpStand  1180 674 -24
-A JumpStand  1130 674 -24
-A JumpStand  1080 674 -24
-A JumpStand  1030 674 -24
-A JumpStand  980 674 -24
-A JumpStand  930 674 -24
-A JumpStand  880 674 -24
-A JumpStand  830 674 -24
-A JumpStand  780 674 -24
-A JumpStand  730 674 -24
-A Watch  36 60 46
+A CoinObserver - 0 0 
+A Coin - 50 330 1
+A Coin - 178 330 1
+A Coin - 306 330 1
+A Coin - 434 330 1
+A Coin - 562 330 1
+A Coin - 690 330 1
+A Coin - 818 330 1
+A Coin - 946 330 1
+A Coin - 1074 330 1
+A Coin - 1202 330 1
+A Coin - 114 410 1
+A Coin - 242 410 1
+A Coin - 370 410 1
+A Coin - 498 410 1
+A Coin - 626 410 1
+A Coin - 754 410 1
+A Coin - 882 410 1
+A Coin - 1010 410 1
+A Coin - 1138 410 1
+A Coin - 50 490 1
+A Coin - 178 490 1
+A Coin - 306 490 1
+A Coin - 434 490 1
+A Coin - 562 490 1
+A Coin - 690 490 1
+A Coin - 818 490 1
+A Coin - 946 490 1
+A Coin - 1074 490 1
+A Coin - 1202 490 1
+A Coin - 114 570 1
+A Coin - 242 570 1
+A Coin - 370 570 1
+A Coin - 498 570 1
+A Coin - 626 570 1
+A Coin - 754 570 1
+A Coin - 882 570 1
+A Coin - 1010 570 1
+A Coin - 1138 570 1
+A Coin - 210 100 1
+A Coin - 274 100 1
+A Coin - 338 100 1
+A Coin - 402 100 1
+A Coin - 882 100 1
+A Coin - 946 100 1
+A Coin - 1010 100 1
+A Coin - 1074 100 1
+A Coin - 50 150 1
+A Coin - 114 150 1
+A Coin - 512 150 1
+A Coin - 640 150 1
+A Coin - 768 150 1
+A Coin - 1166 150 1
+A Coin - 1230 150 1
+A JumpStand - 50 674 -24
+A JumpStand - 100 674 -24
+A JumpStand - 150 674 -24
+A JumpStand - 200 674 -24
+A JumpStand - 250 674 -24
+A JumpStand - 300 674 -24
+A JumpStand - 350 674 -24
+A JumpStand - 400 674 -24
+A JumpStand - 450 674 -24
+A JumpStand - 500 674 -24
+A JumpStand - 550 674 -24
+A JumpStand - 1230 674 -24
+A JumpStand - 1180 674 -24
+A JumpStand - 1130 674 -24
+A JumpStand - 1080 674 -24
+A JumpStand - 1030 674 -24
+A JumpStand - 980 674 -24
+A JumpStand - 930 674 -24
+A JumpStand - 880 674 -24
+A JumpStand - 830 674 -24
+A JumpStand - 780 674 -24
+A JumpStand - 730 674 -24
+A Watch - 36 60 46
 END
 STAGE stage_coin01 1 1 1 1.5 -17 37 10 48
 MAP
@@ -891,80 +891,80 @@ A Player 5 792 336 1
 A Player 6 936 336 0
 A Player 7 840 288 1
 A Player 8 888 288 0
-A DeadTimer  426.667 60 69 -2
-A DeadTimer  426.667 60 56 -2
-A Goal  1632 434 
-A Key  864 144 0 0 1
-A CoinObserver  0 0 
-A Coin  816 144 1
-A Coin  864 144 1
-A Coin  912 144 1
-A Coin  960 96 1
-A Coin  1056 96 1
-A Coin  1200 96 1
-A Coin  1344 96 1
-A Coin  1488 96 1
-A Coin  1632 96 1
-A Coin  960 192 1
-A Coin  1200 192 1
-A Coin  1344 192 1
-A Coin  1488 192 1
-A Coin  1632 192 1
-A Coin  1008 144 1
-A Coin  1104 144 1
-A Coin  1152 144 1
-A Coin  1248 144 1
-A Coin  1296 144 1
-A Coin  1392 144 1
-A Coin  1440 144 1
-A Coin  1536 144 1
-A Coin  1584 144 1
-A Coin  768 96 1
-A Coin  672 96 1
-A Coin  528 96 1
-A Coin  384 96 1
-A Coin  240 96 1
-A Coin  96 96 1
-A Coin  768 192 1
-A Coin  528 192 1
-A Coin  384 192 1
-A Coin  240 192 1
-A Coin  96 192 1
-A Coin  720 144 1
-A Coin  624 144 1
-A Coin  576 144 1
-A Coin  480 144 1
-A Coin  432 144 1
-A Coin  336 144 1
-A Coin  288 144 1
-A Coin  192 144 1
-A Coin  144 144 1
-A Coin  1056 336 1
-A Coin  1200 336 1
-A Coin  1344 336 1
-A Coin  1488 336 1
-A Coin  1632 336 1
-A Coin  1104 384 1
-A Coin  1152 384 1
-A Coin  1248 384 1
-A Coin  1296 384 1
-A Coin  1392 384 1
-A Coin  1440 384 1
-A Coin  1536 384 1
-A Coin  1584 384 1
-A Coin  672 336 1
-A Coin  528 336 1
-A Coin  384 336 1
-A Coin  240 336 1
-A Coin  96 336 1
-A Coin  624 384 1
-A Coin  576 384 1
-A Coin  480 384 1
-A Coin  432 384 1
-A Coin  336 384 1
-A Coin  288 384 1
-A Coin  192 384 1
-A Coin  144 384 1
+A DeadTimer - 426.667 60 69 -2
+A DeadTimer - 426.667 60 56 -2
+A Goal - 1632 434 
+A Key - 864 144 0 0 1
+A CoinObserver - 0 0 
+A Coin - 816 144 1
+A Coin - 864 144 1
+A Coin - 912 144 1
+A Coin - 960 96 1
+A Coin - 1056 96 1
+A Coin - 1200 96 1
+A Coin - 1344 96 1
+A Coin - 1488 96 1
+A Coin - 1632 96 1
+A Coin - 960 192 1
+A Coin - 1200 192 1
+A Coin - 1344 192 1
+A Coin - 1488 192 1
+A Coin - 1632 192 1
+A Coin - 1008 144 1
+A Coin - 1104 144 1
+A Coin - 1152 144 1
+A Coin - 1248 144 1
+A Coin - 1296 144 1
+A Coin - 1392 144 1
+A Coin - 1440 144 1
+A Coin - 1536 144 1
+A Coin - 1584 144 1
+A Coin - 768 96 1
+A Coin - 672 96 1
+A Coin - 528 96 1
+A Coin - 384 96 1
+A Coin - 240 96 1
+A Coin - 96 96 1
+A Coin - 768 192 1
+A Coin - 528 192 1
+A Coin - 384 192 1
+A Coin - 240 192 1
+A Coin - 96 192 1
+A Coin - 720 144 1
+A Coin - 624 144 1
+A Coin - 576 144 1
+A Coin - 480 144 1
+A Coin - 432 144 1
+A Coin - 336 144 1
+A Coin - 288 144 1
+A Coin - 192 144 1
+A Coin - 144 144 1
+A Coin - 1056 336 1
+A Coin - 1200 336 1
+A Coin - 1344 336 1
+A Coin - 1488 336 1
+A Coin - 1632 336 1
+A Coin - 1104 384 1
+A Coin - 1152 384 1
+A Coin - 1248 384 1
+A Coin - 1296 384 1
+A Coin - 1392 384 1
+A Coin - 1440 384 1
+A Coin - 1536 384 1
+A Coin - 1584 384 1
+A Coin - 672 336 1
+A Coin - 528 336 1
+A Coin - 384 336 1
+A Coin - 240 336 1
+A Coin - 96 336 1
+A Coin - 624 384 1
+A Coin - 576 384 1
+A Coin - 480 384 1
+A Coin - 432 384 1
+A Coin - 336 384 1
+A Coin - 288 384 1
+A Coin - 192 384 1
+A Coin - 144 384 1
 END
 STAGE stage_coin02 1 0 1 1 -24 40 23 32
 MAP
@@ -1000,89 +1000,89 @@ A Player 5 306 220 0
 A Player 6 978 220 1
 A Player 7 178 220 0
 A Player 8 1106 220 1
-A Key  640 534 -16 0 1
-A DeadTimer  640 60 40 0
-A DeadTimer  640 60 40 -2
-A Goal  640 674 0
+A Key - 640 534 -16 0 1
+A DeadTimer - 640 60 40 0
+A DeadTimer - 640 60 40 -2
+A Goal - 640 674 0
 A BlinkBlock 0 480 160 
 A BlinkBlock 0 768 160 
-A JumpStand  50 674 -24
-A JumpStand  100 674 -24
-A JumpStand  150 674 -24
-A JumpStand  200 674 -24
-A JumpStand  250 674 -24
-A JumpStand  300 674 -24
-A JumpStand  350 674 -24
-A JumpStand  400 674 -24
-A JumpStand  450 674 -24
-A JumpStand  500 674 -24
-A JumpStand  550 674 -24
-A JumpStand  1230 674 -24
-A JumpStand  1180 674 -24
-A JumpStand  1130 674 -24
-A JumpStand  1080 674 -24
-A JumpStand  1030 674 -24
-A JumpStand  980 674 -24
-A JumpStand  930 674 -24
-A JumpStand  880 674 -24
-A JumpStand  830 674 -24
-A JumpStand  780 674 -24
-A JumpStand  730 674 -24
-A CoinObserver  0 0 
-A Coin  50 330 1
-A Coin  178 330 1
-A Coin  306 330 1
-A Coin  434 330 1
-A Coin  562 330 1
-A Coin  690 330 1
-A Coin  818 330 1
-A Coin  946 330 1
-A Coin  1074 330 1
-A Coin  1202 330 1
-A Coin  114 410 1
-A Coin  242 410 1
-A Coin  370 410 1
-A Coin  498 410 1
-A Coin  626 410 1
-A Coin  754 410 1
-A Coin  882 410 1
-A Coin  1010 410 1
-A Coin  1138 410 1
-A Coin  50 490 1
-A Coin  178 490 1
-A Coin  306 490 1
-A Coin  434 490 1
-A Coin  562 490 1
-A Coin  690 490 1
-A Coin  818 490 1
-A Coin  946 490 1
-A Coin  1074 490 1
-A Coin  1202 490 1
-A Coin  114 570 1
-A Coin  242 570 1
-A Coin  370 570 1
-A Coin  498 570 1
-A Coin  626 570 1
-A Coin  754 570 1
-A Coin  882 570 1
-A Coin  1010 570 1
-A Coin  1138 570 1
-A Coin  210 100 1
-A Coin  274 100 1
-A Coin  338 100 1
-A Coin  402 100 1
-A Coin  882 100 1
-A Coin  946 100 1
-A Coin  1010 100 1
-A Coin  1074 100 1
-A Coin  50 150 1
-A Coin  114 150 1
-A Coin  512 150 1
-A Coin  640 150 1
-A Coin  768 150 1
-A Coin  1166 150 1
-A Coin  1230 150 1
-A Watch  36 60 46
+A JumpStand - 50 674 -24
+A JumpStand - 100 674 -24
+A JumpStand - 150 674 -24
+A JumpStand - 200 674 -24
+A JumpStand - 250 674 -24
+A JumpStand - 300 674 -24
+A JumpStand - 350 674 -24
+A JumpStand - 400 674 -24
+A JumpStand - 450 674 -24
+A JumpStand - 500 674 -24
+A JumpStand - 550 674 -24
+A JumpStand - 1230 674 -24
+A JumpStand - 1180 674 -24
+A JumpStand - 1130 674 -24
+A JumpStand - 1080 674 -24
+A JumpStand - 1030 674 -24
+A JumpStand - 980 674 -24
+A JumpStand - 930 674 -24
+A JumpStand - 880 674 -24
+A JumpStand - 830 674 -24
+A JumpStand - 780 674 -24
+A JumpStand - 730 674 -24
+A CoinObserver - 0 0 
+A Coin - 50 330 1
+A Coin - 178 330 1
+A Coin - 306 330 1
+A Coin - 434 330 1
+A Coin - 562 330 1
+A Coin - 690 330 1
+A Coin - 818 330 1
+A Coin - 946 330 1
+A Coin - 1074 330 1
+A Coin - 1202 330 1
+A Coin - 114 410 1
+A Coin - 242 410 1
+A Coin - 370 410 1
+A Coin - 498 410 1
+A Coin - 626 410 1
+A Coin - 754 410 1
+A Coin - 882 410 1
+A Coin - 1010 410 1
+A Coin - 1138 410 1
+A Coin - 50 490 1
+A Coin - 178 490 1
+A Coin - 306 490 1
+A Coin - 434 490 1
+A Coin - 562 490 1
+A Coin - 690 490 1
+A Coin - 818 490 1
+A Coin - 946 490 1
+A Coin - 1074 490 1
+A Coin - 1202 490 1
+A Coin - 114 570 1
+A Coin - 242 570 1
+A Coin - 370 570 1
+A Coin - 498 570 1
+A Coin - 626 570 1
+A Coin - 754 570 1
+A Coin - 882 570 1
+A Coin - 1010 570 1
+A Coin - 1138 570 1
+A Coin - 210 100 1
+A Coin - 274 100 1
+A Coin - 338 100 1
+A Coin - 402 100 1
+A Coin - 882 100 1
+A Coin - 946 100 1
+A Coin - 1010 100 1
+A Coin - 1074 100 1
+A Coin - 50 150 1
+A Coin - 114 150 1
+A Coin - 512 150 1
+A Coin - 640 150 1
+A Coin - 768 150 1
+A Coin - 1166 150 1
+A Coin - 1230 150 1
+A Watch - 36 60 46
 END
 STAGE stage_constraint00 1 0 1 1 -17 40 38 32
 MAP
@@ -1134,10 +1134,10 @@ A Player 6 620 250 0
 A Player 7 670 250 0
 A Player 8 720 250 0
 A DistanceConstraint 10 0 0 350 3.2 350 4 160 0.7 160 1.1 120 0.4 110 0.6 110 1
-A Gate  1056 288 6 1 0
-A Key  96 650 0 0 0 s:Gate
-A Goal  960 544 0
-A Watch  36 60 46
+A Gate - 1056 288 6 1 0
+A Key - 96 650 0 0 0 s:Gate
+A Goal - 960 544 0
+A Watch - 36 60 46
 END
 STAGE stage_constraint01 1 1 1 1.5 -17 68 10 48
 MAP
@@ -1161,14 +1161,14 @@ A Player 6 350 432 0
 A Player 7 400 432 0
 A Player 8 450 432 0
 A DistanceConstraint 10 0 0 170 1 160 0.7 150 0.5 150 0.5 140 0.5 140 0.5 140 0.5
-A WarpAll  1248 1440 480 720 1248 -48 0 -50
-A Rect  1388 296 56 56
-A MapRect  0 0 29 9 4 5
-A WarpAll  1728 1920 1728 960 0 -48 0 -50
-A CollisionConstraintMove  1958.4 96 691.2 48 s:DistanceConstraint10
-A Key  2304 240 20
-A Key  2304 432 
-A Goal  2976 242 
+A WarpAll - 1248 1440 480 720 1248 -48 0 -50
+A Rect - 1388 296 56 56
+A MapRect - 0 0 29 9 4 5
+A WarpAll - 1728 1920 1728 960 0 -48 0 -50
+A CollisionConstraintMove - 1958.4 96 691.2 48 s:DistanceConstraint10
+A Key - 2304 240 20
+A Key - 2304 432 
+A Goal - 2976 242 
 END
 STAGE stage_constraint02 1 1 1 1.5 -17 28 10 48
 MAP
@@ -1192,9 +1192,9 @@ A Player 6 550 96 0
 A Player 7 600 96 0
 A Player 8 650 96 0
 A DistanceConstraint 10 0 0 310 1 310 1 160 0.4 160 0.4 160 0.4 110 0.3 110 0.3
-A Key  110.4 384 0 0 0 s: 10
-A Goal  864 288 25
-A WarpAll  0 1440 240 720 350 -480 0 -50
+A Key - 110.4 384 0 0 0 s: 10
+A Goal - 864 288 25
+A WarpAll - 0 1440 240 720 350 -480 0 -50
 END
 STAGE stage_darkness01 1 0 1 1.5 -17 18 10 48
 MAP
@@ -1213,14 +1213,14 @@ A Player 1 144 432 0
 A Player 2 192 432 0
 A DarknessWeightedLift 1 768 432 48 480 -192
 A DarknessWeightedLift 2 720 48 96 48 144 0
-A CollisionChangePlayer  312 240 48 96
-A CollisionActorCreator  312 240 48 96 s:Rect 192 432 48 48
+A CollisionChangePlayer - 312 240 48 96
+A CollisionActorCreator - 312 240 48 96 s:Rect 192 432 48 48
 A PushBox 1 336 144 100 48 192
-A CollisionActorCreator  528 144 48 96 s:Key 144 144
-A CollisionChangePlayer  528 144 48 96
-A CollisionActorCreator  124.8 96 33.6 96 s:Goal 768 144
-A CollisionActorCreatorSilent  124.8 96 33.6 96 s:JumpStand 552 240 -20
-A CollisionChangePlayer  124.8 96 33.6 96
+A CollisionActorCreator - 528 144 48 96 s:Key 144 144
+A CollisionChangePlayer - 528 144 48 96
+A CollisionActorCreator - 124.8 96 33.6 96 s:Goal 768 144
+A CollisionActorCreatorSilent - 124.8 96 33.6 96 s:JumpStand 552 240 -20
+A CollisionChangePlayer - 124.8 96 33.6 96
 END
 STAGE stage_darkness02 1 0 1 1.5 -17 18 10 48
 MAP
@@ -1241,16 +1241,16 @@ A PushBox 1 384 168 100 96 168
 A DarknessRect 1 240 489.6 288 48
 A DarknessWeightedLift 1 0 220.8 96 480 192
 A DarknessWeightedLift 2 96 220.8 96 480 -192
-A CollisionChangePlayer  744 240 48 96
-A CollisionActorCreatorSilent  744 240 48 96 s:Rect 528 480 144 48
-A CollisionActorCreatorSilent  744 240 48 96 s:JumpStand 600 432 -15
-A CollisionActorCreator  744 240 48 96 s:Key 48 384
-A CollisionChangePlayer  144 96 48 96
+A CollisionChangePlayer - 744 240 48 96
+A CollisionActorCreatorSilent - 744 240 48 96 s:Rect 528 480 144 48
+A CollisionActorCreatorSilent - 744 240 48 96 s:JumpStand 600 432 -15
+A CollisionActorCreator - 744 240 48 96 s:Key 48 384
+A CollisionChangePlayer - 144 96 48 96
 A DarknessRect 2 192 460.8 48.48 240
-A CollisionActorCreator  24 360 48 48 s:Rect 240 96 48 48
-A CollisionActorCreatorSilent  24 360 48 48 s:Rect 336 96 48 48
-A CollisionActorCreatorSilent  24 360 48 48 s:Goal 768 96
-A CollisionActorCreatorSilent  24 360 48 48 s:CollisionChangePlayer 144 0 48 48
+A CollisionActorCreator - 24 360 48 48 s:Rect 240 96 48 48
+A CollisionActorCreatorSilent - 24 360 48 48 s:Rect 336 96 48 48
+A CollisionActorCreatorSilent - 24 360 48 48 s:Goal 768 96
+A CollisionActorCreatorSilent - 24 360 48 48 s:CollisionChangePlayer 144 0 48 48
 END
 STAGE stage_el_laser_ball01 1 0 1 1.5 -17 18 10 48
 MAP
@@ -1269,12 +1269,12 @@ A Player 1 350 432 0
 A Player 2 400 432 0
 A Player 3 450 432 0
 A Player 4 500 432 0
-A EndlessLaserBallPitcher  792 398 270 5 s:EndlessJumpScore
-A EndlessJumpScore  426.667 60 
-A BestScore  1250 35 1
-A BallReceiver  75 434 s:EndlessLaserBallPitcher 1.7 1.6 1.5 1.4 1.4 1.4 1.3
-A Rect  24 355.2 81.6 336
-A Rect  744 355.2 81.6 336
+A EndlessLaserBallPitcher - 792 398 270 5 s:EndlessJumpScore
+A EndlessJumpScore - 426.667 60 
+A BestScore - 1250 35 1
+A BallReceiver - 75 434 s:EndlessLaserBallPitcher 1.7 1.6 1.5 1.4 1.4 1.4 1.3
+A Rect - 24 355.2 81.6 336
+A Rect - 744 355.2 81.6 336
 END
 STAGE stage_el_laser_ball01_m 1 0 1 1 -17 40 23 32
 MAP
@@ -1310,10 +1310,10 @@ A Player 5 550 648 0
 A Player 6 600 648 0
 A Player 7 650 648 0
 A Player 8 700 648 0
-A EndlessLaserBallPitcher  1192 638 270 7 s:EndlessJumpScore
-A EndlessJumpScore  640 120 
-A BestScore  1250 35 1
-A BallReceiver  70 674 s:EndlessLaserBallPitcher 1.7 1.6 1.5 1.4 1.4 1.4 1.3
+A EndlessLaserBallPitcher - 1192 638 270 7 s:EndlessJumpScore
+A EndlessJumpScore - 640 120 
+A BestScore - 1250 35 1
+A BallReceiver - 70 674 s:EndlessLaserBallPitcher 1.7 1.6 1.5 1.4 1.4 1.4 1.3
 END
 STAGE stage_el_plane 1 1 1 1.5 -17 21 10 48
 MAP
@@ -1337,9 +1337,9 @@ A PlanePlayer 6 96 216 0
 A PlanePlayer 7 96 288 0
 A PlanePlayer 8 96 360 0
 A DistanceConstraint 10 0 0 170 1 170 1 170 1 170 1 170 1 170 1 170 1
-A BestScore  1250 35 
-A EndlessPlaneObstacle  1632 240 300 600 30 300 150 1800
-A EndlessScrollScore  128 60 
+A BestScore - 1250 35 
+A EndlessPlaneObstacle - 1632 240 300 600 30 300 150 1800
+A EndlessScrollScore - 128 60 
 END
 STAGE stage_el_scroll 1 1 1 1.5 -17 19 10 48
 MAP
@@ -1355,9 +1355,9 @@ MAP
 3 3 3 3 3 3 3 3 3 11 11 10 1 1 1 1 1 1 1
 ACTORS 4
 A MultiPlayer 1 100 432 0
-A EndlessObstacle  1024 0 100 180 500 200
-A EndlessScrollScore  128 60 
-A BestScore  1250 35 
+A EndlessObstacle - 1024 0 100 180 500 200
+A EndlessScrollScore - 128 60 
+A BestScore - 1250 35 
 END
 STAGE stage_el_scroll_net 1 1 1 1.5 -17 19 10 48
 MAP
@@ -1380,10 +1380,10 @@ A MultiSinglePlayer 1 300 432 0
 A MultiSinglePlayer 1 350 432 0
 A MultiSinglePlayer 1 400 432 0
 A MultiSinglePlayer 1 450 432 0
-A Text  310 230 s:YOU CAN USE AIR JUMP 30
-A EndlessObstacle  1024 0 100 240 500 200 1800 100
-A EndlessScrollScore  128 60 
-A BestScore  1250 35 
+A Text - 310 230 s:YOU CAN USE AIR JUMP 30
+A EndlessObstacle - 1024 0 100 240 500 200 1800 100
+A EndlessScrollScore - 128 60 
+A BestScore - 1250 35 
 END
 STAGE stage_el_stopwatch 1 0 1 1.5 -17 18 10 48
 MAP
@@ -1402,9 +1402,9 @@ A Player 1 291.667 432 0
 A Player 2 471.667 432 0
 A Player 3 111.667 432 0
 A Player 4 651.667 432 0
-A Key  408 384 -16 0 1
-A Goal  768 432 0
-A StopWatchScore  426.667 100 0 0.4 0.4 0.4 0.45 0.45 0.45 0.5 0.5 0.5
+A Key - 408 384 -16 0 1
+A Goal - 768 432 0
+A StopWatchScore - 426.667 100 0 0.4 0.4 0.4 0.45 0.45 0.45 0.5 0.5 0.5
 A StopWatch 1 336.667 264 10 s:StopWatchScore 0
 A StopWatch 2 516.667 264 10 s:StopWatchScore 1
 A StopWatch 3 156.667 264 10 s:StopWatchScore 2
@@ -1448,10 +1448,10 @@ A Player 5 295 672 0
 A Player 6 895 672 0
 A Player 7 295 348 0
 A Player 8 895 348 0
-A JumpStand  64 674 -20
-A Key  1152 536 -16 0 1
-A Goal  1152 674 0
-A StopWatchScore  640 80 0 0.4 0.4 0.4 0.45 0.45 0.45 0.5 0.5 0.5
+A JumpStand - 64 674 -20
+A Key - 1152 536 -16 0 1
+A Goal - 1152 674 0
+A StopWatchScore - 640 80 0 0.4 0.4 0.4 0.45 0.45 0.45 0.5 0.5 0.5
 A StopWatch 1 540 480 10 s:StopWatchScore
 A StopWatch 2 740 480 10 s:StopWatchScore
 A StopWatch 3 540 224 10 s:StopWatchScore
@@ -1468,7 +1468,7 @@ A Switch StopWatch5 350 674
 A Switch StopWatch6 950 674 
 A Switch StopWatch7 350 386 
 A Switch StopWatch8 950 386 
-A Watch  36 60 46
+A Watch - 36 60 46
 END
 STAGE stage_el_switch_puzzle01 1 0 1 1 -17 40 23 32
 MAP
@@ -1504,7 +1504,7 @@ A Player 5 465 672 0
 A Player 6 815 672 1
 A Player 8 415 672 0
 A Player 7 865 672 1
-A BestScore  1250 35 1
+A BestScore - 1250 35 1
 A EndlessPuzzle Main 0 0 s:stage_el_switch_puzzle01.puzzle
 A PuzzlePredictProxy 1 0 0 s:EndlessPuzzleMain s:Block1
 A PuzzlePredictProxy 2 0 0 s:EndlessPuzzleMain s:Block2
@@ -1536,11 +1536,11 @@ A Player 5 300 432 0
 A Player 6 350 432 0
 A Player 7 400 432 0
 A Player 8 450 432 0
-A Bridge  1306 432 5 -1 0 0 48
+A Bridge - 1306 432 5 -1 0 0 48
 A Switch Bridge 1632 432 
-A Key  1224 336 0
-A Warp  960 576 864 96 1008 -48 0 -50
-A Goal  1560 434 0
+A Key - 1224 336 0
+A Warp - 960 576 864 96 1008 -48 0 -50
+A Goal - 1560 434 0
 END
 STAGE stage_ending_net 1 0 1 1.5 -17 18 10 48
 MAP
@@ -1577,16 +1577,16 @@ A Player 5 300 432 0
 A Player 6 350 432 0
 A Player 7 400 432 0
 A Player 8 450 432 0
-A Rect  912 432 96 96
-A Rect  2304 432 96 96
-A Rect  1488 288 48 48 0 0 0 -48
-A Rect  1872 288 48 48 0 0 0 -48
-A Rect  2256 288 48 48 0 0 0 -48
-A Key  1512 278 -48
-A Rect  1488 336 48 48 0 0 0 -47
-A Rect  2256 336 48 48 0 0 0 -47
-A Key  1464 336 -48
-A Key  1512 336 -58
+A Rect - 912 432 96 96
+A Rect - 2304 432 96 96
+A Rect - 1488 288 48 48 0 0 0 -48
+A Rect - 1872 288 48 48 0 0 0 -48
+A Rect - 2256 288 48 48 0 0 0 -48
+A Key - 1512 278 -48
+A Rect - 1488 336 48 48 0 0 0 -47
+A Rect - 2256 336 48 48 0 0 0 -47
+A Key - 1464 336 -48
+A Key - 1512 336 -58
 A FallBox 0 1032 382 48 48
 A FallBox 0 1080 382 48 48
 A FallBox 0 1128 382 48 48
@@ -1641,7 +1641,7 @@ A FallBox 0 2136 430 48 48
 A FallBox 0 2184 430 48 48
 A FallBox 0 2232 430 48 48
 A FallBox 0 2280 430 48 48
-A Goal  2880 434 
+A Goal - 2880 434 
 END
 STAGE stage_fall02 1 1 1 1.5 -17 59 10 48
 MAP
@@ -1666,10 +1666,10 @@ A Player 7 442 288 0
 A Player 8 492 288 0
 A PushBox 8 470 288 10 38 40
 A PushBox 8 570 288 10 38 40
-A Rect  1728 144 48 96
-A JumpStandEx  648 322.008 3 -18
-A Rect  600 384 96 144
-A Rect  624 370.08 48 48
+A Rect - 1728 144 48 96
+A JumpStandEx - 648 322.008 3 -18
+A Rect - 600 384 96 144
+A Rect - 624 370.08 48 48
 A FallBox 0 984 334 48 48
 A FallBox 0 1032 334 48 48
 A FallBox 0 1080 334 48 48
@@ -1693,10 +1693,10 @@ A FallBox 0 1896 334 48 48
 A FallBox 0 1944 334 48 48
 A FallBox 0 1992 334 48 48
 A FallBox 0 2040 334 48 48
-A WeightedLift  2442.6 221 154 100 0 4 1
-A WeightedLift  2442.6 221 154 100 0 5 1
-A Key  2232 384 
-A Goal  2592 434 
+A WeightedLift - 2442.6 221 154 100 0 4 1
+A WeightedLift - 2442.6 221 154 100 0 5 1
+A Key - 2232 384 
+A Goal - 2592 434 
 END
 STAGE stage_ghost00 1 0 1 1 -17 40 23 32
 MAP
@@ -1734,10 +1734,10 @@ A Player 7 865 636 0
 A Player 8 415 636 0
 A Player 9 915 636 0
 A Player 10 365 636 0
-A KeyGoal  640 224 0
-A Goal  640 674 0
-A Key  640 384 0
-A Ghost  1152 544 1 0
+A KeyGoal - 640 224 0
+A Goal - 640 674 0
+A Key - 640 384 0
+A Ghost - 1152 544 1 0
 END
 STAGE stage_ghost01 1 1 1 1.5 -17 74 10 48
 MAP
@@ -1760,12 +1760,12 @@ A Player 5 500 432 1
 A Player 6 550 432 1
 A Player 7 600 432 1
 A Player 8 650 432 1
-A StepEnemy  1200 240 
-A WeightedLift  864 336 -240 100
-A UpDownEnemy  1968 273.6 1
-A Ghost  192 192 0.5 0 6
-A Key  2496 288 
-A Goal  3384 194 
+A StepEnemy - 1200 240 
+A WeightedLift - 864 336 -240 100
+A UpDownEnemy - 1968 273.6 1
+A Ghost - 192 192 0.5 0 6
+A Key - 2496 288 
+A Goal - 3384 194 
 END
 STAGE stage_gun01 1 1 1 1.5 -17 49 10 48
 MAP
@@ -1788,13 +1788,13 @@ A WarpGunPlayer 5 380 432 0
 A WarpGunPlayer 6 450 432 0
 A WarpGunPlayer 7 520 432 0
 A WarpGunPlayer 8 590 432 0
-A Rect  864 348 48 48
-A Rect  864 424 48 48
-A Rect  1680 576 -144 144 12
-A Text  110 230 s:PRESS [shot] TO SHOOT 30
-A Warp  1200 576 864 96 1152 -48 0 -50
-A Key  1128 288 
-A Goal  1968 434 
+A Rect - 864 348 48 48
+A Rect - 864 424 48 48
+A Rect - 1680 576 -144 144 12
+A Text - 110 230 s:PRESS [shot] TO SHOOT 30
+A Warp - 1200 576 864 96 1152 -48 0 -50
+A Key - 1128 288 
+A Goal - 1968 434 
 END
 STAGE stage_gun02 1 1 1 1.5 -17 51 10 48
 MAP
@@ -1821,9 +1821,9 @@ A ForceColorBox 3 72 432 8 48 48
 A FallBox 0 936 336 48 48
 A FallBox 0 1032 288 48 48
 A FallBox 0 1128 240 48 48
-A Warp  1200 576 480 96 1296 -48 0 -50
-A Key  1728 96 
-A Goal  2304 386 
+A Warp - 1200 576 480 96 1296 -48 0 -50
+A Key - 1728 96 
+A Goal - 2304 386 
 END
 STAGE stage_gun03 1 1 1 1.5 -17 18 10 48
 MAP
@@ -1847,9 +1847,9 @@ A Player 6 300 -48 0
 A Player 7 350 -48 0
 A Player 8 400 -48 0
 A ForceColorBox 5 150 -48 1 48 72
-A WarpAllInitPos  0 576 864 96
-A Key  768 288 
-A Goal  768 434 
+A WarpAllInitPos - 0 576 864 96
+A Key - 768 288 
+A Goal - 768 434 
 END
 STAGE stage_jump00 1 0 1 1 -17 40 23 32
 MAP
@@ -1885,12 +1885,12 @@ A Player 5 264 400 0
 A Player 6 314 400 0
 A Player 7 364 400 0
 A Player 8 414 400 0
-A Key  1152 598 -16
+A Key - 1152 598 -16
 A Warp 1 0 784 1280 10 96 -32 50
-A Bridge  992 672 11 -1 0 10 10
+A Bridge - 992 672 11 -1 0 10 10
 A Switch Bridge 320 672 
-A Goal  1152 738 0
-A Watch  36 60 46
+A Goal - 1152 738 0
+A Watch - 36 60 46
 END
 STAGE stage_jump01 1 1 1 1.5 -17 62 10 48
 MAP
@@ -1913,16 +1913,16 @@ A Player 5 300 432 0
 A Player 6 350 432 0
 A Player 7 400 432 0
 A Player 8 450 432 0
-A ScrollLimitRange  456 0 528
-A Warp  768 576 240 96 720 -48 0 -50
-A Warp  1536 576 432 96 1392 -48 0 -50
-A Rect  1344 409 192 73
-A Rect  1296 457 240 73
-A Bridge  1872 432 20 -1 0 15 20
+A ScrollLimitRange - 456 0 528
+A Warp - 768 576 240 96 720 -48 0 -50
+A Warp - 1536 576 432 96 1392 -48 0 -50
+A Rect - 1344 409 192 73
+A Rect - 1296 457 240 73
+A Bridge - 1872 432 20 -1 0 15 20
 A Switch Bridge 1920 432 
-A WeightedLift  2536 336 -192 100
-A Key  2352 192 0
-A Goal  2880 192 
+A WeightedLift - 2536 336 -192 100
+A Key - 2352 192 0
+A Goal - 2880 192 
 END
 STAGE stage_jump02 1 1 1 1.5 -17 45 10 48
 MAP
@@ -1948,17 +1948,17 @@ A Player 8 408 82 0
 A PushBox 4 960 336 10 40 50
 A PushBox 8 408 233 10 40 50
 A PushBox 6 1200 336 10 40 50
-A Rect  752 144 -48 48 -8 0
-A Rect  704 96 -48 48 0 0 -8
-A Rect  720 144 -48 48 0 0 -8
-A Rect  704 192 -48 48 0 0 -8
-A Rect  656 240 -48 48 0 0 -8
-A Rect  608 288 -48 48 0 0 -8
-A Rect  560 336 -48 48 0 0 -8
-A Key  1056 48 
-A Rect  1056 368 48 48
+A Rect - 752 144 -48 48 -8 0
+A Rect - 704 96 -48 48 0 0 -8
+A Rect - 720 144 -48 48 0 0 -8
+A Rect - 704 192 -48 48 0 0 -8
+A Rect - 656 240 -48 48 0 0 -8
+A Rect - 608 288 -48 48 0 0 -8
+A Rect - 560 336 -48 48 0 0 -8
+A Key - 1056 48 
+A Rect - 1056 368 48 48
 A Warp 1 0 784 1280 120 408 -32 0 0
-A Bridge  826 432 22 -1 0 0 20
+A Bridge - 826 432 22 -1 0 0 20
 A Bridge 2 726 96 10 0 -1 0 20
 A Switch Bridge 912 98 0 0 s:Bridge2
 A Gate 8 1350 96 5 0 -1 30
@@ -1969,7 +1969,7 @@ A Gate 4 1542 96 5 0 -1 30
 A Gate 3 1590 96 5 0 -1 30
 A Gate 2 1638 96 5 0 -1 30
 A Gate 1 1686 96 5 0 -1 30
-A SwitchMediator  0 0 s:Gate
+A SwitchMediator - 0 0 s:Gate
 A Switch SwitchMediator 1344 434 1
 A Switch SwitchMediator 1400 434 1
 A Switch SwitchMediator 1456 434 1
@@ -1978,7 +1978,7 @@ A Switch SwitchMediator 1568 434 1
 A Switch SwitchMediator 1624 434 1
 A Switch SwitchMediator 1680 434 1
 A Switch SwitchMediator 1736 434 1
-A Goal  1872 434 
+A Goal - 1872 434 
 END
 STAGE stage_jump04 1 1 1 1.5 -17 52 10 48
 MAP
@@ -1995,21 +1995,21 @@ MAP
 ACTORS 17
 A Player 1 144 432 0
 A Player 2 192 432 0
-A Warp  624 576 288 96 576 -48 0 -50
+A Warp - 624 576 288 96 576 -48 0 -50
 A Bridge 1 384 360 3 -1 0 0 0 1
 A Switch Bridge1 480 288 
-A CollisionChangePlayer  468 264 24 24
+A CollisionChangePlayer - 468 264 24 24
 A Bridge 2 912 432 10 -1 0
 A Switch Bridge2 960 432 
-A CollisionChangePlayer  948 408 24 24
+A CollisionChangePlayer - 948 408 24 24
 A Gate 1 1497.6 432 5 0 -1 30
 A Switch Gate1 1584 432 
-A CollisionChangePlayer  1572 408 24 24
-A JumpStand  1416 432 -14.3
+A CollisionChangePlayer - 1572 408 24 24
+A JumpStand - 1416 432 -14.3
 A RouletteLift 1 1968 400 -60 0.4 s:RouletteLift2
 A RouletteLift 2 2208 400 -60 0.4 s:RouletteLift1
-A Key  2088 96 0
-A Goal  2352 434 
+A Key - 2088 96 0
+A Goal - 2352 434 
 END
 STAGE stage_jump05 1 1 1 1.5 -17 44 10 48
 MAP
@@ -2033,18 +2033,18 @@ A Player 6 576 432 0
 A Player 7 624 432 0
 A Player 8 672 432 0
 A Wind 1 816 432 0 -1.8 -1.3 -1 -0.6 -0.5 -0.4 -0.4 -0.3 -0.3
-A ScrollLimitRange  912 0 528 1
-A Wind  2016 350.4 0 -1.8 -1.3 -0.9 -0.6 -0.5 -0.4 -0.4 -0.3 -0.3
-A UpDownLift  2016 384 127.6 0 1
-A JumpStandEx  1560 432 0 -13
+A ScrollLimitRange - 912 0 528 1
+A Wind - 2016 350.4 0 -1.8 -1.3 -0.9 -0.6 -0.5 -0.4 -0.4 -0.3 -0.3
+A UpDownLift - 2016 384 127.6 0 1
+A JumpStandEx - 1560 432 0 -13
 A KeyBridge 1 1684.8 441.6 20 -1 0 0 20
 A KeyBridge 2 1684.8 441.6 10 1 0 0 20
-A WeightedLiftEx2  1704 336 -192 100 0.5 0 48 96
-A CollisionActorCreatorSilent  1584 72 240 96 s:Rect 0 480 144 48
-A Warp  1392 576 1296 96 1296 -48 0 -50
-A Goal  144 434 
-A Key  1752 48 0
-A Key  1752 312 -44
+A WeightedLiftEx2 - 1704 336 -192 100 0.5 0 48 96
+A CollisionActorCreatorSilent - 1584 72 240 96 s:Rect 0 480 144 48
+A Warp - 1392 576 1296 96 1296 -48 0 -50
+A Goal - 144 434 
+A Key - 1752 48 0
+A Key - 1752 312 -44
 END
 STAGE stage_jump06 1 1 1 1.5 -17 57 10 48
 MAP
@@ -2095,9 +2095,9 @@ A Player 2 192 432 0
 A SwitchRect 1 480 480 48 48
 A Switch SwitchRect1 288 433 1
 A Switch SwitchRect1 720 433 1
-A Warp  0 576 864 96 288 -48 0 -50
-A Warp  864 576 1152 96 1296 -48 0 -50
-A CollisionChangePlayer  1164 228 24 24
+A Warp - 0 576 864 96 288 -48 0 -50
+A Warp - 864 576 1152 96 1296 -48 0 -50
+A CollisionChangePlayer - 1164 228 24 24
 A Switch SwitchRect2 1176 241 1
 A Switch SwitchRect3 1214.4 241 1
 A Switch SwitchRect4 1252.8 241 1
@@ -2108,21 +2108,21 @@ A SwitchRect 3 1488 336 144 48
 A SwitchRect 4 1680 336 48 48
 A SwitchRect 5 1776 288 48 48
 A SwitchRect 6 1344 288 480 48
-A Key  2064 288 0
-A CollisionChangePlayer  2048 264 32 48
+A Key - 2064 288 0
+A CollisionChangePlayer - 2048 264 32 48
 A FallBox 0 2304 384 48 48
 A FallBox 0 2256 432 48 48
 A FallBox 0 2352 432 48 48
-A CollisionChangePlayer  3060 420 24 24
-A ScaleSwitch  3072 433 -0.015
-A ScaleSwitch  3168 433 0.015
+A CollisionChangePlayer - 3060 420 24 24
+A ScaleSwitch - 3072 433 -0.015
+A ScaleSwitch - 3168 433 0.015
 A Switch SwitchRect7 3336 436 1
 A Switch Gate1 3408 436 1
 A SwitchRect 7 3648 480 96 96
 A Switch SwitchRect7 3912 338 1
 A Gate 1 3744 96 9 0 1 30
-A Goal  4032 338 
-A ScaleSwitch  4128 338 -0.015
+A Goal - 4032 338 
+A ScaleSwitch - 4128 338 -0.015
 END
 STAGE stage_laser00 1 0 1 1 -17 40 23 32
 MAP
@@ -2157,10 +2157,10 @@ A Player 4 500 648 0
 A Player 5 550 648 0
 A Player 7 650 648 0
 A Player 8 700 648 0
-A LaserBallPitcher  1192 638 270 7
-A LaserKeyBox  64 672 s:LaserBallPitcher 1.8 1.7 1.6 1.5 1.4 1.4 1.4 1.3 1.3
-A Goal  1024 674 
-A Watch  36 60 46
+A LaserBallPitcher - 1192 638 270 7
+A LaserKeyBox - 64 672 s:LaserBallPitcher 1.8 1.7 1.6 1.5 1.4 1.4 1.4 1.3 1.3
+A Goal - 1024 674 
+A Watch - 36 60 46
 END
 STAGE stage_laser_ball01 1 0 1 1.5 -17 18 10 48
 MAP
@@ -2179,13 +2179,13 @@ A Player 1 350 432 0
 A Player 2 400 432 0
 A Player 3 450 432 0
 A Player 4 500 432 0
-A LaserBallPitcher  792 398 270 7 s:LaserKeyBox
-A LaserBallPitcher  792 398 270 7
-A LaserKeyBox  75 434 s:LaserBallPitcher 1.8 1.7 1.6 1.5 1.4 1.4 1.4 1.3 1.3
-A Rect  24 355.2 81.6 336
-A Rect  744 355.2 81.6 336
-A Goal  672 434 
-A Watch  36 60 46
+A LaserBallPitcher - 792 398 270 7 s:LaserKeyBox
+A LaserBallPitcher - 792 398 270 7
+A LaserKeyBox - 75 434 s:LaserBallPitcher 1.8 1.7 1.6 1.5 1.4 1.4 1.4 1.3 1.3
+A Rect - 24 355.2 81.6 336
+A Rect - 744 355.2 81.6 336
+A Goal - 672 434 
+A Watch - 36 60 46
 END
 STAGE stage_laser_ball01_many 1 0 1 1 -17 40 23 32
 MAP
@@ -2221,10 +2221,10 @@ A Player 5 550 671 0
 A Player 6 600 671 0
 A Player 7 650 671 0
 A Player 8 700 671 0
-A LaserBallPitcher  1192 638 270 7
-A LaserKeyBox  64 674 s:LaserBallPitcher 1.8 1.7 1.6 1.5 1.4 1.4 1.4 1.3 1.3
-A Goal  1024 674 
-A Watch  36 60 46
+A LaserBallPitcher - 1192 638 270 7
+A LaserKeyBox - 64 674 s:LaserBallPitcher 1.8 1.7 1.6 1.5 1.4 1.4 1.4 1.3 1.3
+A Goal - 1024 674 
+A Watch - 36 60 46
 END
 STAGE stage_lobby_menu 1 0 1 1.5 -17 27 15 32
 MAP
@@ -2266,12 +2266,12 @@ A MagnetPlayer 5 360 336 0
 A MagnetPlayer 6 420 336 0
 A MagnetPlayer 7 480 336 0
 A MagnetPlayer 8 540 336 0
-A Rect  0 96 150 192
-A Rect  0 192 132 48
-A Rect  0 288 114 48
-A Rect  240 576 480 240
-A Goal  1632 242 
-A Key  1632 144 0
+A Rect - 0 96 150 192
+A Rect - 0 192 132 48
+A Rect - 0 288 114 48
+A Rect - 240 576 480 240
+A Goal - 1632 242 
+A Key - 1632 144 0
 END
 STAGE stage_magnet02 1 1 1 1.5 -17 54 10 48
 MAP
@@ -2294,15 +2294,15 @@ A MagnetPlayer 5 240 144
 A MagnetPlayer 6 312 144 
 A MagnetPlayer 7 384 144 
 A MagnetPlayer 8 456 144 
-A SmallBox  528 144 10
-A Warp  528 576 2880 96 528 -192 0 -50
-A Rect  1591.2 528 33.6 96
+A SmallBox - 528 144 10
+A Warp - 528 576 2880 96 528 -192 0 -50
+A Rect - 1591.2 528 33.6 96
 A Lift 1 672 153.6 1488 0 0 0 0.35 1 1
 A DelaySwitch Lift1 552 290 10
-A Key  264 360 0
+A Key - 264 360 0
 A Gate 1 96 288 10 1 0 30
 A Switch Gate1 1608 434 1
-A Goal  2448 434 
+A Goal - 2448 434 
 END
 STAGE stage_main_menu 1 0 1 1.5 -17 40 15 32
 MAP
@@ -2322,7 +2322,7 @@ MAP
 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3
 ACTORS 10
-A PushBox  -64 447 100 100 100
+A PushBox - -64 447 100 100 100
 A MainMenuPlayer 1 -130 424 0
 A MainMenuPlayer 2 -162 424 0
 A MainMenuPlayer 3 -130 378 0
@@ -2331,7 +2331,7 @@ A MainMenuPlayer 5 -194 424 0
 A MainMenuPlayer 6 -194 378 0
 A MainMenuPlayer 7 -226 424 0
 A MainMenuPlayer 8 -226 378 0
-A WarpAllInitPos  1140 300 200 200
+A WarpAllInitPos - 1140 300 200 200
 END
 STAGE stage_main_menu_net 1 0 1 1.5 -17 40 15 32
 MAP
@@ -2378,16 +2378,16 @@ MAP
 13 3 3 3 3 3 3 3 3 3 3 5 1 1 4 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3 5 1 1 1 1 1 1 1 9
 11 11 11 11 11 11 11 11 11 11 11 10 1 1 9 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 10 1 1 1 1 1 1 1 9
 ACTORS 10
-A MajorityPlayer  124 648 0 10
-A MajorityController  520 10 0
-A Goal  500 194 0
-A StepEnemy  500 424 1
-A CheckPoint  936 448 1
-A UpDownEnemy  607 636 1
-A UpDownLift  128 320 -140
-A UpDownLift  1120 592 -140
-A Key  1100 80 1
-A Watch  36 60 46
+A MajorityPlayer - 124 648 0 10
+A MajorityController - 520 10 0
+A Goal - 500 194 0
+A StepEnemy - 500 424 1
+A CheckPoint - 936 448 1
+A UpDownEnemy - 607 636 1
+A UpDownLift - 128 320 -140
+A UpDownLift - 1120 592 -140
+A Key - 1100 80 1
+A Watch - 36 60 46
 END
 STAGE stage_majo01 1 1 1 1.5 -17 60 10 48
 MAP
@@ -2402,18 +2402,18 @@ MAP
 10 1 1 1 1 1 1 1 1 1 1 1 1 20 27 29 1 1 1 1 1 1 1 1 1 1 1 1 9 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 11
 10 3 3 3 3 3 3 3 5 1 4 3 3 11 3 3 3 3 3 3 3 3 3 5 1 1 1 1 9 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 1 1 1 4 3 3 3 3 5 1 4 3 3 3 3 11
 ACTORS 12
-A MajorityPlayer  100 432 0 10
-A MajorityController  426.667 10 0
-A UpDownLift  1248 336 -72
-A Rect  2232 480 96 48
-A UpDownEnemy  720 364.8 1
-A StepEnemy  1728 273.6 1
-A Warp  192 576 384 96 192 -48 0 -50
-A Warp  1056 576 384 96 960 -48 0 -50
-A Warp  1968 480 384 96 1968 -48 0 -50
-A Goal  2400 434 0
-A Key  2688 336 0
-A CheckPoint  1440 288 1
+A MajorityPlayer - 100 432 0 10
+A MajorityController - 426.667 10 0
+A UpDownLift - 1248 336 -72
+A Rect - 2232 480 96 48
+A UpDownEnemy - 720 364.8 1
+A StepEnemy - 1728 273.6 1
+A Warp - 192 576 384 96 192 -48 0 -50
+A Warp - 1056 576 384 96 960 -48 0 -50
+A Warp - 1968 480 384 96 1968 -48 0 -50
+A Goal - 2400 434 0
+A Key - 2688 336 0
+A CheckPoint - 1440 288 1
 END
 STAGE stage_majo02 1 1 1 1.5 -17 59 10 48
 MAP
@@ -2428,16 +2428,16 @@ MAP
 10 1 1 1 1 1 2 1 2 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 9 11 11 11 11 11 11 11 1 1 11 11 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 11
 10 3 3 3 5 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 9 11 11 11 11 11 11 11 1 1 11 11 1 1 1 1 1 1 1 1 1 1 1 1 1 23 25 1 1 1 1 1 1 11
 ACTORS 10
-A MajorityPlayer  100 432 0 10
-A MajorityController  426.667 10 0
-A StepEnemy  960 273.6 1
-A UpDownLift  720 352 -80
-A Goal  2448 434 0
-A Key  2496 240 0
-A UpDownLift  2160 312 -146
-A UpDownEnemy  1728 220.8 1
-A CheckPoint  1296 288 1
-A Warp  2400 576 432 96 2448 -48 0 -50
+A MajorityPlayer - 100 432 0 10
+A MajorityController - 426.667 10 0
+A StepEnemy - 960 273.6 1
+A UpDownLift - 720 352 -80
+A Goal - 2448 434 0
+A Key - 2496 240 0
+A UpDownLift - 2160 312 -146
+A UpDownEnemy - 1728 220.8 1
+A CheckPoint - 1296 288 1
+A Warp - 2400 576 432 96 2448 -48 0 -50
 END
 STAGE stage_move01 1 1 1 1.5 -17 74 10 48
 MAP
@@ -2460,15 +2460,15 @@ A Player 5 400 432 0
 A Player 6 450 432 0
 A Player 7 500 432 0
 A Player 8 550 432 0
-A MoveEnergy  426.667 58 -0.005 0.01 0.0003
-A JumpStand  1824 432 -35
-A Goal  3456 434 
-A Key  2712 288 
-A Rect  1056 240 384 48
-A StepEnemy  912 384 -1
-A StepEnemy  1056 384 -1
-A StepEnemy  1200 384 -1
-A PushBox  2256 240 100 120 96
+A MoveEnergy - 426.667 58 -0.005 0.01 0.0003
+A JumpStand - 1824 432 -35
+A Goal - 3456 434 
+A Key - 2712 288 
+A Rect - 1056 240 384 48
+A StepEnemy - 912 384 -1
+A StepEnemy - 1056 384 -1
+A StepEnemy - 1200 384 -1
+A PushBox - 2256 240 100 120 96
 END
 STAGE stage_multijump00 1 0 1 1 -17 40 23 32
 MAP
@@ -2497,10 +2497,10 @@ MAP
 11 11 11 11 11 11 11 11 10 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 9
 ACTORS 5
 A MultiPlayer 1 64 636 0 -1 -5.9 -6.6 -5.9 -6.9 -6.6 -6.2 -5.9 -5.6 -5.4 0 3.3 3.7 3.3 4 3.7 3.4 3.3 3.2 3
-A Key  1056 100 0
+A Key - 1056 100 0
 A Warp 1 -300 784 1580 10 96 -32 50
-A Goal  1152 162 0
-A Watch  36 60 46
+A Goal - 1152 162 0
+A Watch - 36 60 46
 END
 STAGE stage_multijump01 1 1 1 1.5 -17 59 10 48
 MAP
@@ -2523,8 +2523,8 @@ A JumpArea 4 2352 576 288 48 -8 -18
 A JumpArea 5 2640 576 336 48 -12 -18
 A Switch MultiPlayer1 1200 433 
 A Switch MultiPlayer1 1968 433 
-A Key  2352 192 0
-A Goal  2736 98 0
+A Key - 2352 192 0
+A Goal - 2736 98 0
 END
 STAGE stage_multijump02 1 1 1 1.5 -17 54 10 48
 MAP
@@ -2540,9 +2540,9 @@ MAP
 10 3 3 3 3 3 11 11 11 11 11 10 1 1 1 1 1 1 1 1 11 11 11 11 11 10 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 9 11 11 11 11 11 11 11 11 11 11
 ACTORS 4
 A MultiPlayer 1 100 432 0 10
-A CheckPoint  1113.6 153.6 1
-A Key  1440 96 0
-A Goal  2304 290 0
+A CheckPoint - 1113.6 153.6 1
+A Key - 1440 96 0
+A Goal - 2304 290 0
 END
 STAGE stage_online_menu 1 0 1 1.5 -17 40 15 32
 MAP
@@ -2584,14 +2584,14 @@ A PlanePlayer 5 96 168 0
 A PlanePlayer 6 96 264 0
 A PlanePlayer 7 96 72 0
 A PlanePlayer 8 96 360 0
-A PlaneObstacle  1632 336 s:Road 0 480
-A PlaneObstacle  2592 240 s:BlockRoad 0 480
-A PlaneObstacle  3552 168 s:UpCurve 0 480 0 0 0
-A PlaneObstacle  4512 312 s:DownCurve 0 480 0 0 0
-A PlaneObstacle  3552 192 s:UpCurve 0 480 0 0 0
-A PlaneObstacle  4512 288 s:DownCurve 0 480 0 0 0
-A Key  3456 384 
-A Goal  5448 240 
+A PlaneObstacle - 1632 336 s:Road 0 480
+A PlaneObstacle - 2592 240 s:BlockRoad 0 480
+A PlaneObstacle - 3552 168 s:UpCurve 0 480 0 0 0
+A PlaneObstacle - 4512 312 s:DownCurve 0 480 0 0 0
+A PlaneObstacle - 3552 192 s:UpCurve 0 480 0 0 0
+A PlaneObstacle - 4512 288 s:DownCurve 0 480 0 0 0
+A Key - 3456 384 
+A Goal - 5448 240 
 END
 STAGE stage_plane02 1 1 1 1.5 -17 178 10 48
 MAP
@@ -2614,15 +2614,15 @@ A PlanePlayer 5 96 168 0
 A PlanePlayer 6 96 264 0
 A PlanePlayer 7 96 72 0
 A PlanePlayer 8 96 360 0
-A PlaneObstacle  1632 384 s:Road 1 480 0 0
-A PlaneObstacle  2496 240 s:RoadUp 0 720 1 30
-A PlaneObstacle  3600 192 s:RoadDown 0 720 2 30
-A PlaneObstacle  4704 192 s:UpCurve 0 480 3 30 0
-A PlaneObstacle  5568 288 s:DownCurve 0 480 4 30 0
-A PlaneObstacle  6480 96 s:Road 1 480 5 30 0
-A PlaneObstacle  7344 288 s:Road 1 480 6 30 0
-A Key  4560 144 0 60
-A Goal  8232 240 
+A PlaneObstacle - 1632 384 s:Road 1 480 0 0
+A PlaneObstacle - 2496 240 s:RoadUp 0 720 1 30
+A PlaneObstacle - 3600 192 s:RoadDown 0 720 2 30
+A PlaneObstacle - 4704 192 s:UpCurve 0 480 3 30 0
+A PlaneObstacle - 5568 288 s:DownCurve 0 480 4 30 0
+A PlaneObstacle - 6480 96 s:Road 1 480 5 30 0
+A PlaneObstacle - 7344 288 s:Road 1 480 6 30 0
+A Key - 4560 144 0 60
+A Goal - 8232 240 
 END
 STAGE stage_push00 1 0 1 1.5 -17 27 15 32
 MAP
@@ -2650,11 +2650,11 @@ A Player 5 450 400 0
 A Player 6 500 400 0
 A Player 7 550 400 0
 A Player 8 600 400 0
-A Key  112 310 -16
-A PushBox  176 447 100 52 415
-A PushBox  672 447 30 52 415
-A Goal  752 450 
-A Watch  36 60 46
+A Key - 112 310 -16
+A PushBox - 176 447 100 52 415
+A PushBox - 672 447 30 52 415
+A Goal - 752 450 
+A Watch - 36 60 46
 END
 STAGE stage_push01 1 1 1 1.5 -17 62 10 48
 MAP
@@ -2677,21 +2677,21 @@ A Player 5 300 432 0
 A Player 6 350 432 0
 A Player 7 400 432 0
 A Player 8 450 432 0
-A ColorBox  576 432 0 48 48
-A ColorBox  960 288 1 40 40
-A ColorBox  1344 432 2 62 62
-A ColorBox  1272 288 3 50 58 2
-A ColorBox  1416 288 4 56 60 2
-A ColorBox  1680 96 5 38 54 2
-A ColorBox  1824 96 6 44 56 2
-A Key  1992 48 0
-A ColorBox  2112 48 7 32 52 2
-A Rect  2688 144 288 73
-A Rect  1104 480 96 86.4
-A Rect  864 496 2592 48
-A Rect  1608 256 288 48
-A Rect  2016 160 192 48
-A Goal  2808 72 
+A ColorBox - 576 432 0 48 48
+A ColorBox - 960 288 1 40 40
+A ColorBox - 1344 432 2 62 62
+A ColorBox - 1272 288 3 50 58 2
+A ColorBox - 1416 288 4 56 60 2
+A ColorBox - 1680 96 5 38 54 2
+A ColorBox - 1824 96 6 44 56 2
+A Key - 1992 48 0
+A ColorBox - 2112 48 7 32 52 2
+A Rect - 2688 144 288 73
+A Rect - 1104 480 96 86.4
+A Rect - 864 496 2592 48
+A Rect - 1608 256 288 48
+A Rect - 2016 160 192 48
+A Goal - 2808 72 
 END
 STAGE stage_push02 1 1 1 1.5 -17 39 17 48
 MAP
@@ -2721,11 +2721,11 @@ A Player 5 480 432 0
 A Player 6 530 432 0
 A Player 7 580 432 0
 A Player 8 630 432 0
-A Key  112 300 -16
-A PushBox  192 432 30 47 384
-A PushBox  720 432 100 47 384
-A PushBox  1440 432 50 96 96
-A Goal  1728 386 
+A Key - 112 300 -16
+A PushBox - 192 432 30 47 384
+A PushBox - 720 432 100 47 384
+A PushBox - 1440 432 50 96 96
+A Goal - 1728 386 
 END
 STAGE stage_roulette 1 0 1 1 -17 40 23 32
 MAP
@@ -2763,9 +2763,9 @@ A Player 7 290 636 0
 A Player 8 990 636 0
 A Player 9 190 636 0
 A Player 10 1090 636 0
-A Text  640 200 s:ALL 7
-A Key  1152 600 0 0 1
-A Goal  1152 738 0
+A Text - 640 200 s:ALL 7
+A Key - 1152 600 0 0 1
+A Goal - 1152 738 0
 A Roulette 1 590 536 2 4 s:3 s:4 s:5 s:6 s:7
 A Roulette 2 690 536 2 2 s:5 s:6 s:7 s:8 s:9
 A Roulette 3 490 536 2 3 s:4 s:5 s:6 s:7 s:8
@@ -2776,7 +2776,7 @@ A Roulette 7 290 536 4 2 s:E s:F s:7 s:G s:H
 A Roulette 8 990 536 4 3 s:A s:B s:C s:7 s:E
 A Roulette 9 190 536 6 1 s:? s:7 s:+ s:- s:=
 A Roulette 10 1090 536 6 0 s:7 s:A s:B s:C s:D
-A RouletteManager  0 0 10
+A RouletteManager - 0 0 10
 END
 STAGE stage_seesaw00 1 0 1 1 -17 40 23 32
 MAP
@@ -2812,16 +2812,16 @@ A Player 5 765 636 0
 A Player 6 515 636 1
 A Player 7 815 636 0
 A Player 8 465 636 1
-A Key  640 598 0 0 1
+A Key - 640 598 0 0 1
 A PhysicsSwitch Key 905.6 450 
-A Goal  640 738 0
-A PhysicsArea  224 32 0 0 832 450
-A SeesawParent  640 358 1 365 915
-A Seesaw  640 258 2 1
-A Seesaw  640 164 1 1
+A Goal - 640 738 0
+A PhysicsArea - 224 32 0 0 832 450
+A SeesawParent - 640 358 1 365 915
+A Seesaw - 640 258 2 1
+A Seesaw - 640 164 1 1
 A Balance SeesawParent 640 604 900
-A PhysicsBallPitcher  410 48 180 30 30 30 30 30 30 30 30 30
-A Watch  36 60 46
+A PhysicsBallPitcher - 410 48 180 30 30 30 30 30 30 30 30 30
+A Watch - 36 60 46
 END
 STAGE stage_seesaw01 1 0 1 1 -17 40 23 32
 MAP
@@ -2857,16 +2857,16 @@ A Player 5 765 672 0
 A Player 6 515 672 1
 A Player 7 815 672 0
 A Player 8 465 672 1
-A Key  640 598 0 0 1
+A Key - 640 598 0 0 1
 A PhysicsSwitch Key 905.6 450 
-A Goal  640 674 0
-A PhysicsArea  224 32 0 0 832 419
-A SeesawParent  640 358 1 365 915
-A Seesaw  640 258 2 1
-A Seesaw  640 164 1 1
+A Goal - 640 674 0
+A PhysicsArea - 224 32 0 0 832 419
+A SeesawParent - 640 358 1 365 915
+A Seesaw - 640 258 2 1
+A Seesaw - 640 164 1 1
 A Balance SeesawParent 640 604 900
-A PhysicsBallPitcher  410 48 180 30 30 30 30 30 30 30 30 30
-A Watch  36 60 46
+A PhysicsBallPitcher - 410 48 180 30 30 30 30 30 30 30 30 30
+A Watch - 36 60 46
 END
 STAGE stage_stopwatch00 1 0 1 1 -17 40 23 32
 MAP
@@ -2902,10 +2902,10 @@ A Player 5 295 636 0
 A Player 6 895 636 0
 A Player 7 295 348 0
 A Player 8 895 348 0
-A JumpStand  64 674 -20
-A Key  1152 536 -16 0 1
-A Goal  1152 674 0
-A CoopStopWatch  640 80 0 0.4 0.4 0.4 0.45 0.45 0.45 0.5 0.5 0.5
+A JumpStand - 64 674 -20
+A Key - 1152 536 -16 0 1
+A Goal - 1152 674 0
+A CoopStopWatch - 640 80 0 0.4 0.4 0.4 0.45 0.45 0.45 0.5 0.5 0.5
 A StopWatch 1 540 480 10 s:CoopStopWatch
 A StopWatch 2 740 480 10 s:CoopStopWatch
 A StopWatch 3 540 224 10 s:CoopStopWatch
@@ -2922,7 +2922,7 @@ A Switch StopWatch5 350 674
 A Switch StopWatch6 950 674 
 A Switch StopWatch7 350 386 
 A Switch StopWatch8 950 386 
-A Watch  36 60 46
+A Watch - 36 60 46
 END
 STAGE stage_stopwatch01 1 0 1 1.5 -17 18 10 48
 MAP
@@ -2941,9 +2941,9 @@ A Player 1 291.667 432 0
 A Player 2 471.667 432 0
 A Player 3 111.667 432 0
 A Player 4 651.667 432 0
-A Key  768 384 -16 0 1
-A Goal  768 434 0
-A CoopStopWatch  426.667 100 0 0.4 0.4 0.4 0.45 0.45 0.45 0.5 0.5 0.5
+A Key - 768 384 -16 0 1
+A Goal - 768 434 0
+A CoopStopWatch - 426.667 100 0 0.4 0.4 0.4 0.45 0.45 0.45 0.5 0.5 0.5
 A StopWatch 1 336.667 264 10 s:CoopStopWatch
 A StopWatch 2 516.667 264 10 s:CoopStopWatch
 A StopWatch 3 156.667 264 10 s:CoopStopWatch
@@ -2987,10 +2987,10 @@ A Player 5 295 672 0
 A Player 6 895 672 0
 A Player 7 295 384 0
 A Player 8 895 384 0
-A JumpStand  64 674 -20
-A Key  1152 536 -16 0 1
-A Goal  1152 674 0
-A CoopStopWatch  640 80 0 0.4 0.4 0.4 0.45 0.45 0.45 0.5 0.5 0.5
+A JumpStand - 64 674 -20
+A Key - 1152 536 -16 0 1
+A Goal - 1152 674 0
+A CoopStopWatch - 640 80 0 0.4 0.4 0.4 0.45 0.45 0.45 0.5 0.5 0.5
 A StopWatch 1 540 480 10 s:CoopStopWatch
 A StopWatch 2 740 480 10 s:CoopStopWatch
 A StopWatch 3 540 224 10 s:CoopStopWatch
@@ -3007,7 +3007,7 @@ A Switch StopWatch5 350 674
 A Switch StopWatch6 950 674 
 A Switch StopWatch7 350 386 
 A Switch StopWatch8 950 386 
-A Watch  36 60 46
+A Watch - 36 60 46
 END
 STAGE stage_switch_puzzle00 1 0 1 1 -17 40 23 32
 MAP
@@ -3045,10 +3045,10 @@ A Player 8 865 648 1
 A Player 7 415 648 0
 A Player 9 915 648 1
 A Player 10 365 648 0
-A Puzzle  0 0 s:stage_switch_puzzle00.puzzle s:Key 10 1 0.2
-A Goal  640 674 0
-A Key  640 608 0 0 1
-A Watch  36 60 46
+A Puzzle - 0 0 s:stage_switch_puzzle00.puzzle s:Key 10 1 0.2
+A Goal - 640 674 0
+A Key - 640 608 0 0 1
+A Watch - 36 60 46
 END
 STAGE stage_switch_puzzle01 1 0 1 1 -17 40 23 32
 MAP
@@ -3093,9 +3093,9 @@ A PuzzlePredictProxy 5 0 0 s:PuzzleMain s:Block5
 A PuzzlePredictProxy 6 0 0 s:PuzzleMain s:Block6
 A PuzzlePredictProxy 7 0 0 s:PuzzleMain s:Block7
 A PuzzlePredictProxy 8 0 0 s:PuzzleMain s:Block8
-A Goal  640 674 0
-A Key  640 608 0 0 1
-A Watch  36 60 46
+A Goal - 640 674 0
+A Key - 640 608 0 0 1
+A Watch - 36 60 46
 END
 STAGE stage_switch_puzzle02 1 0 1 1 -17 40 23 32
 MAP
@@ -3131,7 +3131,7 @@ A Player 5 465 672 0
 A Player 6 815 672 1
 A Player 8 415 672 0
 A Player 7 865 672 1
-A Text  -100 300 s:SPEED UP 32 0 6 1
+A Text - -100 300 s:SPEED UP 32 0 6 1
 A Puzzle Main 0 0 s:stage_switch_puzzle02.puzzle s:Key 10 1 0.2
 A PuzzlePredictProxy 1 0 0 s:PuzzleMain s:Block1
 A PuzzlePredictProxy 2 0 0 s:PuzzleMain s:Block2
@@ -3141,9 +3141,9 @@ A PuzzlePredictProxy 5 0 0 s:PuzzleMain s:Block5
 A PuzzlePredictProxy 6 0 0 s:PuzzleMain s:Block6
 A PuzzlePredictProxy 7 0 0 s:PuzzleMain s:Block7
 A PuzzlePredictProxy 8 0 0 s:PuzzleMain s:Block8
-A Goal  640 674 0
-A Key  640 608 0 0 1
-A Watch  36 60 46
+A Goal - 640 674 0
+A Key - 640 608 0 0 1
+A Watch - 36 60 46
 END
 STAGE stage_thunder01 1 1 1 1.5 -17 56 10 48
 MAP
@@ -3163,8 +3163,8 @@ A Player 4 300 384 0
 A Player 5 350 384 0
 A Player 7 450 384 0
 A Player 8 500 384 0
-A Key  2544 210 0
-A Goal  2592 386 
+A Key - 2544 210 0
+A Goal - 2592 386 
 END
 STAGE stage_thunder02 1 1 1 1.5 -17 28 10 48
 MAP
@@ -3188,8 +3188,8 @@ A JumpSwitch PushBox1 150 384 0 -9
 A Rect 1 667.2 398.4 1536 96
 A PushBox 1 696 288 10 48 48
 A Rect 1 864 350.4 48 96
-A Key  888 86.4 0
-A Goal  1152 302.4 
+A Key - 888 86.4 0
+A Goal - 1152 302.4 
 END
 STAGE stage_time_limit01 1 1 1 1.5 -17 51 10 48
 MAP
@@ -3212,11 +3212,11 @@ A Player 5 288 432 0
 A Player 6 336 432 0
 A Player 7 384 432 0
 A Player 8 432 432 0
-A Rect  720 384 1440 48
-A Rect  912 288 1248 48
-A Rect  1104 192 1056 48
-A Rect  1296 96 1056 48
-A Rect  2256 240 240 48
+A Rect - 720 384 1440 48
+A Rect - 912 288 1248 48
+A Rect - 1104 192 1056 48
+A Rect - 1296 96 1056 48
+A Rect - 2256 240 240 48
 A Switch DeadTimer 480 433 0 1
 A Switch DeadTimer 528 433 0 1
 A Switch DeadTimer 576 433 0 1
@@ -3264,9 +3264,9 @@ A PushBox 1 1161.6 144 10 48 48
 A PushBox 1 2136 144 20 48 48
 A PushBox 1 2136 240 20 48 48
 A PushBox 1 2136 336 20 48 48
-A DeadTimer  426.667 40 10 0
-A Key  1632 19.2 0
-A Goal  2304 434 
+A DeadTimer - 426.667 40 10 0
+A Key - 1632 19.2 0
+A Goal - 2304 434 
 END
 STAGE stage_time_limit02 1 1 1 1.5 -17 39 10 48
 MAP
@@ -3289,13 +3289,13 @@ A Player 5 480 288 0
 A Player 6 528 432 1
 A Player 7 240 240 0
 A Player 8 768 432 0
-A Rect  576 288 48 48
-A Rect  724 200 52 52
-A Rect  792 384 888 96
-A Rect  744 384 936 48
+A Rect - 576 288 48 48
+A Rect - 724 200 52 52
+A Rect - 792 384 888 96
+A Rect - 744 384 936 48
 A JumpStand 1 72 432 -19.5
-A DeadTimer  426.667 40 3 0
-A DeadTimer  426.667 40 2 0
+A DeadTimer - 426.667 40 3 0
+A DeadTimer - 426.667 40 2 0
 A Switch DeadTimer 168 145 0 1
 A Switch DeadTimer 192 145 0 1
 A Switch DeadTimer 216 145 0 1
@@ -3324,8 +3324,8 @@ A Switch DeadTimer 816 97 0 1
 A Switch DeadTimer 840 289 0 1
 A Switch DeadTimer 192 433 0 1
 A Switch DeadTimer 816 433 0 1
-A Key  1392 192 0
-A Goal  1776 434 
+A Key - 1392 192 0
+A Goal - 1776 434 
 END
 STAGE stage_title 1 0 0 1.5 -17 40 15 32
 MAP
@@ -3382,14 +3382,14 @@ A Player 7 500 636 0
 A Player 8 550 636 0
 A Player 9 600 636 0
 A Player 10 650 636 0
-A Goal  1100 226 0
-A Key  100 600 1
-A DeadSwitch  640 226 
-A SmallBox  400 190 10
-A NormalBox  800 446 100
-A StepEnemy  950 656 -1
-A TrafficLight  640 10 0
-A Watch  36 60 46
+A Goal - 1100 226 0
+A Key - 100 600 1
+A DeadSwitch - 640 226 
+A SmallBox - 400 190 10
+A NormalBox - 800 446 100
+A StepEnemy - 950 656 -1
+A TrafficLight - 640 10 0
+A Watch - 36 60 46
 END
 STAGE stage_traffic_light01 1 1 1 1.5 -17 88 10 48
 MAP
@@ -3412,42 +3412,42 @@ A Player 5 400 432 0
 A Player 6 450 432 0
 A Player 7 500 432 0
 A Player 8 550 432 0
-A TrafficLight  426.667 20 12 7 0.4
-A Key  2448 192 
-A Warp  1152 576 480 96 1152 -48 0 -50
-A StepEnemy  960 384 -1
-A JumpStand  1824 432 -16.3
-A JumpStand  1872 432 -16.3
-A JumpStand  1920 432 -16.3
-A JumpStand  1968 432 -16.3
-A JumpStand  2016 432 -16.3
-A JumpStand  2064 432 -16.3
-A JumpStand  2112 432 -16.3
-A JumpStand  2160 432 -16.3
-A JumpStand  2208 432 -16.3
-A JumpStand  2256 432 -16.3
-A JumpStand  2304 432 -16.3
-A JumpStand  2352 432 -16.3
-A JumpStand  2400 432 -16.3
-A JumpStand  2448 432 -16.3
-A JumpStand  2496 432 -16.3
-A JumpStand  2544 432 -16.3
-A JumpStand  2592 432 -16.3
-A JumpStand  2640 432 -16.3
-A JumpStand  2688 432 -16.3
-A JumpStand  2736 432 -16.3
-A JumpStand  2784 432 -16.3
-A JumpStand  2832 432 -16.3
-A JumpStand  2880 432 -16.3
-A JumpStand  2928 432 -16.3
-A JumpStand  2976 432 -16.3
-A JumpStand  3024 432 -16.3
-A JumpStand  3072 432 -16.3
-A Rect  3696 312 312 48
-A Rect  3696 312 48 480
-A NormalBox  3360 432 100
-A SmallBox  3960 240 10
-A Goal  3782.4 266 
+A TrafficLight - 426.667 20 12 7 0.4
+A Key - 2448 192 
+A Warp - 1152 576 480 96 1152 -48 0 -50
+A StepEnemy - 960 384 -1
+A JumpStand - 1824 432 -16.3
+A JumpStand - 1872 432 -16.3
+A JumpStand - 1920 432 -16.3
+A JumpStand - 1968 432 -16.3
+A JumpStand - 2016 432 -16.3
+A JumpStand - 2064 432 -16.3
+A JumpStand - 2112 432 -16.3
+A JumpStand - 2160 432 -16.3
+A JumpStand - 2208 432 -16.3
+A JumpStand - 2256 432 -16.3
+A JumpStand - 2304 432 -16.3
+A JumpStand - 2352 432 -16.3
+A JumpStand - 2400 432 -16.3
+A JumpStand - 2448 432 -16.3
+A JumpStand - 2496 432 -16.3
+A JumpStand - 2544 432 -16.3
+A JumpStand - 2592 432 -16.3
+A JumpStand - 2640 432 -16.3
+A JumpStand - 2688 432 -16.3
+A JumpStand - 2736 432 -16.3
+A JumpStand - 2784 432 -16.3
+A JumpStand - 2832 432 -16.3
+A JumpStand - 2880 432 -16.3
+A JumpStand - 2928 432 -16.3
+A JumpStand - 2976 432 -16.3
+A JumpStand - 3024 432 -16.3
+A JumpStand - 3072 432 -16.3
+A Rect - 3696 312 312 48
+A Rect - 3696 312 48 480
+A NormalBox - 3360 432 100
+A SmallBox - 3960 240 10
+A Goal - 3782.4 266 
 END
 STAGE stage_weight00 1 0 1 1 -17 40 23 32
 MAP
@@ -3483,13 +3483,13 @@ A Player 5 300 636 0
 A Player 6 350 636 0
 A Player 7 400 636 0
 A Player 8 450 636 0
-A Goal  1100 162 0
-A Key  100 580 1
-A WeightedLift  174 332 -296 20
-A UpDownLift  1120 536 -90
-A MoveWall  384 419 576 576 228
-A WeightedLift  688 366 200 70
-A Watch  36 60 46
+A Goal - 1100 162 0
+A Key - 100 580 1
+A WeightedLift - 174 332 -296 20
+A UpDownLift - 1120 536 -90
+A MoveWall - 384 419 576 576 228
+A WeightedLift - 688 366 200 70
+A Watch - 36 60 46
 END
 STAGE stage_weight01 1 1 1 1.5 -17 57 10 48
 MAP
@@ -3512,11 +3512,11 @@ A Player 5 384 432 0
 A Player 6 456 432 0
 A Player 7 528 432 0
 A Player 8 600 432 0
-A MoveWall  1496 240 -459 -483 192
-A UpDownLift  917 336 -70
-A WeightedLift  1339 173 192 70
-A WeightedLift  1339 173 192 70
-A WeightedLift  2324 336 -192 -2
+A MoveWall - 1496 240 -459 -483 192
+A UpDownLift - 917 336 -70
+A WeightedLift - 1339 173 192 70
+A WeightedLift - 1339 173 192 70
+A WeightedLift - 2324 336 -192 -2
 A Key 6 1728 360 
 A Goal 6 2616 242 0
 END
@@ -3541,13 +3541,13 @@ A Player 5 384 336 0
 A Player 6 456 336 0
 A Player 7 528 336 0
 A Player 8 600 336 0
-A WeightedLiftEx  816 384 -130 100 0.5 -20 -25 -35 -40 -60 -77 -82.5 -88 -93.5
-A WeightedLiftEx  1344 384 -100 100 0.5 -15 -30 -40 -45 -60 -75 -90 -95 -95
-A WeightedLiftEx  1872 384 -111 100 0.5 -14.5 -20.5 -26.5 -32.5 -47.5 -59.5 -65.5 -71.5 -77.5
-A WeightedLiftEx  1872 384 -111 100 0.4 -14.5 -20.5 -26.5 -32.5 -47.5 -59.5 -65.5 -71.5 -77.5
-A Warp  480 576 576 96 576 -48 0 -50
-A Warp  1152 576 480 96 1152 -48 0 -50
-A Warp  1632 576 480 96 1632 -48 0 -50
+A WeightedLiftEx - 816 384 -130 100 0.5 -20 -25 -35 -40 -60 -77 -82.5 -88 -93.5
+A WeightedLiftEx - 1344 384 -100 100 0.5 -15 -30 -40 -45 -60 -75 -90 -95 -95
+A WeightedLiftEx - 1872 384 -111 100 0.5 -14.5 -20.5 -26.5 -32.5 -47.5 -59.5 -65.5 -71.5 -77.5
+A WeightedLiftEx - 1872 384 -111 100 0.4 -14.5 -20.5 -26.5 -32.5 -47.5 -59.5 -65.5 -71.5 -77.5
+A Warp - 480 576 576 96 576 -48 0 -50
+A Warp - 1152 576 480 96 1152 -48 0 -50
+A Warp - 1632 576 480 96 1632 -48 0 -50
 A Key 6 1776 216 
 A Goal 6 2232 288 0
 END
