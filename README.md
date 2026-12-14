@@ -8,11 +8,15 @@ reverse-engineered from the original `pico_park.exe` with
 C++17/SDL2. **93 stages** recovered from the Lua scripts embedded in
 the original binary, converted to data by `tools/convert_stages.py`.
 
-> ⚠️ Status: **paused** — see [`STATUS.md`](STATUS.md) for what is
-> done, what is verified, and the remaining TODO list, and
+> ⚠️ Status: **work in progress** — see [`STATUS.md`](STATUS.md) for
+> what is done, what is verified (selftest sweep 78/93; the 15
+> failures are documented unsupported minigame/menu variants), and
+> the remaining TODO list, and
 > [`docs/REVERSE_ENGINEERING.md`](docs/REVERSE_ENGINEERING.md) for
 > the evidence trail. No original textures, audio or binaries are
 > included in this repo; graphics and sounds are procedural.
+> Progress (cleared stages, best coins, player count) is kept in a
+> plain-text `save/rebuild.sav` next to the game.
 
 ## Build & run
 

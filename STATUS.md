@@ -1,8 +1,16 @@
 # Status — work resumed
 
-Last updated: on resume ("start work again") — visual/font fixes,
-empty-id coordinate bug, box-arg formats, goal edge-trigger;
-selftest sweep 77/93 pass (16 documented unsupported variants).
+Last updated: "continue" session — the previous session's uncommitted
+work (auto-scroll camera, darkness dimming/rects, lifts, warps,
+StopWatch, DeadSwitch, plain-text save) was audited against the Lua
+scripts + decompile and fixed where it diverged: warp destinations
+with negative destY were being rejected (every Warp was dead code),
+`stage_jump05` wrongly auto-scrolled (speed without `.autoScroll=1`),
+`WeightedLiftEx/Ex2` were not spawned, `WeightedLift` width arg `-2`
+was used verbatim, `DarknessWeightedLift` height was hardcoded to
+16px, DeadSwitch killed *all* players, and StopWatch used a hardcoded
+tolerance/counting all 8 watches. Selftest sweep 78/93 pass
+(15 documented unsupported variants).
 
 ## Goal (original request)
 
@@ -99,15 +107,28 @@ selftest sweep 77/93 pass (16 documented unsupported variants).
 - `make test`: `--list` OK; selftests pass for `stage_jump01`,
   `stage_push01`, `stage_coin01` (player moves, jumps, stays grounded).
 - Full sweep over all 93 type-1 stages (`--selftest <stage> 2 240`),
-  re-run after the resume fixes below: **77 pass**. The 16 failures
+  re-run after the fixes above: **78 pass**. The 15 failures
   are all documented unsupported variants, not regressions:
   breakout/plane/battle-breakout stages (`stage_breakout00-03`,
   `stage_plane01/02`, `stage_el_plane`, `stage_battle02`,
   `stage_battle_region` — their player classes are separate
   minigames and are no longer spawned as platformer cats), net/menu
-  stages (`stage_title`, `stage_main_menu*`, `stage_online_menu`,
-  `stage_ending_net`, `stage_lobby_menu`), and `stage_darkness02`
-  (darkness-lift mechanic not implemented; bot falls/dies).
+  stages (`stage_title`, `stage_main_menu`, `stage_main_menu_net`,
+  `stage_online_menu`, `stage_ending_net`, `stage_lobby_menu` —
+  `stage_main_menu` spawns a `MainMenuPlayer` at negative x instead
+  of reporting "no Player actors"). `stage_darkness02` now passes
+  the moved/grounded criteria, but its `CollisionActorCreator`
+  mechanic (the created `Rect`/`Key`/`Goal`/`JumpStand` actors) is
+  still not implemented, so it is not completable end-to-end.
+- Targeted 900-frame bot runs for the newly implemented mechanics
+  (`weight00-02`, `darkness01/02`, `auto_scroll01/02`, `jump05/06`,
+  `stopwatch01/00`, `traffic_light00`, `constraint01/02`,
+  `roulette`, `el_stopwatch`): all move/jump/ground as before;
+  `stage_jump01` now ends at x≈1359 (was 494) because its Warp
+  fall-catchers work. Screenshots checked for
+  `darkness02/weight01/weight02/auto_scroll01/stopwatch01`
+  (darkness dimming, lift platforms, watch numbers + HUD
+  `WATCH --`, auto-scroll camera all render).
 - GUI loop smoke-tested headless: ran 3 s under
   `SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy` with no crash
   (killed by timeout as expected — it is an infinite game loop).
@@ -149,28 +170,43 @@ selftest sweep 77/93 pass (16 documented unsupported variants).
    `analysis/rea/decompiled_all/functions/` (search for the function
    dispatching on `"Player"` in `0x1400e2b10.c`, the actor factory);
    tune from there if movement feels wrong.
-3. **Missing mechanics** (actors currently parsed-but-inert):
-   `DarknessRect`/`stage_darkness02`, `Laser*`/`Gun*`/`PlanePlayer`/
-   `BreakoutPlayer`/`Puzzle*`/`MagnetPlayer` variants, `Warp*` zone
-   actors (screen-boundary warps), `WeightedLift`/`UpDownLift`/
-   `Roulette`, `StopWatch` objectives, `DeadSwitch` countdowns,
-   battle stages (`stage_battle*`), auto-scroll speed
-   (`.autoScrollSpeed` wasn't converted), online/net stages
-   (out of scope — no Steam networking in the rebuild).
+3. **Mechanics implemented in the last two sessions** (approximations
+   flagged where the original update logic was not fully recovered):
+   darkness dimming + `DarknessRect` solids, `UpDownLift`,
+   `RouletteLift` (independent, phase-offset — the name cross-link is
+   not modelled), `WeightedLift`/`WeightedLiftEx`/`Ex2`/
+   `InvisibleWeightedLift` (sink under players *and* boxes; linked
+   counterweight pairs are treated independently),
+   `DarknessWeightedLift` (full column height from arg1), `Warp`
+   fall-catchers (re-enter from above at destX; trailing velocity
+   args ignored — `WarpAll` not distinguished from `Warp`),
+   `StopWatch` judging (seconds, per-player-count tolerance from the
+   judge actor, only watches ≤ player count judged, Key locked until
+   OK), `DeadSwitch` (arg0 = delay seconds arming on step-on; kills
+   whoever is standing on it at expiry — not verified against
+   `SideActionDeadSwitch`), mode-2 auto-scroll (`.autoScroll=1` +
+   `.autoScrollSpeed`; per-player-count speed offset not converted).
+   Still inert: `Laser*`/`Gun*`/`PlanePlayer`/`BreakoutPlayer`/
+   `Puzzle*`/`MagnetPlayer` variants, battle stages
+   (`stage_battle*`), the `CollisionActorCreator`/
+   `CollisionChangePlayer` system (blocks `stage_darkness01/02`
+   completable play), `Wind`, `MoveWall`, `TrafficLight`, online/net
+   stages (out of scope — no Steam networking in the rebuild).
    Decide case-by-case which are worth implementing.
 4. **Slope tiles** — `MC_ILU/IRU/ILD/IRD/IUP/IDW/ILE/IRG` corners are
    currently treated as full solid blocks; original has slope
    collision. Some stages may feel sticky on slopes.
-5. **Save/progress** — original `userdata.sav` is obfuscated
-   (34256 bytes, repeated `XXXXXXXXXXXX` blocks, unknown cipher);
-   the rebuild has no persistence yet. Add a plain-text/JSON save
-   (unlocked stages, coins) if wanted — do not try to match the
-   original format unless a use case appears.
+5. ~~Save/progress~~ **done**: plain-text `save/rebuild.sav`
+   (`players N`, `cleared <stage>`, `coins <stage> <n>`; git-ignored).
+   Menu marks cleared stages with `*` and opens on the first
+   uncleared one; player count persists. The original
+   `userdata.sav` cipher remains unknown and is deliberately not
+   matched.
 6. **Sound** — beeps only. Original uses ~40 named .ogg SFX
    (see `analysis/rea/strings.txt`); could synthesize closer cues or
    accept user-supplied files, but do not ship ripped audio.
-7. **Repo hygiene on resume** — confirm the first commit (made at
-   pause time) is sane; consider a GitHub remote (see below).
+7. ~~Repo hygiene~~ GitHub remote published (see below); first
+   commits sane.
 8. Optional: Windows build notes (original was MSVC + DirectX9;
    SDL2/CMake instead), packaging, icon already in `assets/icon.svg`.
 
@@ -192,7 +228,7 @@ selftest sweep 77/93 pass (16 documented unsupported variants).
 ## How to resume
 
 ```bash
-cd /home/kdx/.deepai-code/projects/pico-park
+cd /home/kdx/Project/pico-park
 make test                                   # rebuild + smoke tests
 SDL_VIDEODRIVER=offscreen ./build/pico-park-rebuild --shot stage_jump01 /tmp/shot_jump.bmp
 make run                                    # requires SDL2 dev + a display

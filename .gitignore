@@ -2,6 +2,9 @@
 build/
 *.bmp
 
+# Rebuild save file (plain text: players / cleared / best coins)
+save/*.sav
+
 # Local scratch (REA/Ghidra temp root was pointed here once)
 .tmp/
 

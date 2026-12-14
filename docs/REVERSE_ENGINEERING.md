@@ -87,8 +87,10 @@ user quota. Removing that single file fixed every REA command.
    players embedded in the floor (visible in the first selftest run).
 8. **Per-stage physics hooks in scripts**: `.jumpVelo` (`-24` in
    `stage_coin00/02`, `stage_jump04`), `.scale` (1 or 1.5),
-   `.scrollable`, `.limitPlayer`, `.autoScrollSpeed` (not converted —
-   TODO), `JumpStand` velocity arg (e.g. `-20`).
+   `.scrollable`, `.limitPlayer`, `.autoScrollSpeed` (converted; the
+   `SideActionStage` ctor `0x1400ea9e0` enables true auto-scroll mode
+   only when `.autoScroll != 0` — `stage_jump05` sets the speed alone),
+   `.isDarkness`, `JumpStand` velocity arg (e.g. `-20`).
 
 ## What the rebuild implements vs. simplifies
 
@@ -97,7 +99,15 @@ Implemented (from the evidence above): tile collision for all chips,
 with all-players-must-enter rule, coins, named switches driving
 bridges/gates/blink-blocks, pushable boxes, static blocks, fall
 boxes, jump springs, patrol/ghost hazards, thunder strikes, text
-actors, timer HUD.
+actors, timer HUD, `UpDownLift`/`RouletteLift`/`WeightedLift*`/
+`DarknessWeightedLift` platforms (factory `0x1400e2b10`: arg0 = travel
+range, arg1 = width when > 0), `Warp` fall-catcher zones (destY is
+commonly negative — re-enter from above the map), darkness-stage
+dimming + `DarknessRect` solids, `StopWatch` judging (tolerance from
+the judge actor's per-player-count args; the Key stays locked until
+OK), `DeadSwitch` countdowns, mode-2 auto-scroll camera, and a
+plain-text save (`save/rebuild.sav`: player count, cleared stages,
+best coins).
 
 Simplifications (**derivations/unknowns**, flagged in `STATUS.md`):
 gravity `0.9 px/frame²`, move speed `4.2 px/frame`, default jump

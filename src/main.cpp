@@ -34,6 +34,7 @@
 #include <cstdio>
 #include <cstring>
 #include <deque>
+#include <filesystem>
 #include <fstream>
 #include <map>
 #include <memory>
@@ -81,7 +82,8 @@ struct ActorDef {
 struct Stage {
   std::string name;
   int type = 1, scrollable = 0, limitPlayer = 0;
-  float scale = 1.f, jumpVelo = kDefaultJumpVelo;
+  float scale = 1.f, jumpVelo = kDefaultJumpVelo, autoScroll = 0.f; // px/frame (autoScrollSpeed)
+  int darkness = 0;
   int w = 0, h = 0, chip = 32;
   std::vector<int> tiles;  // row-major: tiles[y*w+x]
   std::vector<ActorDef> actors;
@@ -111,18 +113,22 @@ std::vector<Stage> loadStages(const std::string& path) {
   std::string line;
   while (std::getline(in, line)) {
     if (line.rfind("STAGE ", 0) != 0) continue;
-    Stage s; char name[128];
-    int type, scr, lim, w, h, chip; float scale, jv;
-    if (std::sscanf(line.c_str(), "STAGE %s %d %d %d %f %f %d %d %d",
-                    name, &type, &scr, &lim, &scale, &jv, &w, &h, &chip) != 9) continue;
-    s.name = name; s.type = type; s.scrollable = scr; s.limitPlayer = lim;
-    s.scale = scale; s.jumpVelo = jv; s.w = w; s.h = h; s.chip = chip;
-    s.tiles.assign((size_t)w * h, MC_NON);
+    Stage s;
+    {
+      std::istringstream iss(line); std::string tag;
+      float autoScroll = 0.f;
+      if (!(iss >> tag >> s.name >> s.type >> s.scrollable >> s.limitPlayer >>
+            s.scale >> s.jumpVelo >> s.w >> s.h >> s.chip)) continue;
+      iss >> autoScroll;  // optional 10th field (older data has 9)
+      s.autoScroll = autoScroll;
+      iss >> s.darkness;
+    }
+    s.tiles.assign((size_t)s.w * s.h, MC_NON);
     std::getline(in, line);  // MAP
-    for (int y = 0; y < h; ++y) {
+    for (int y = 0; y < s.h; ++y) {
       std::getline(in, line);
       std::istringstream iss(line); int v, x = 0;
-      while (iss >> v && x < w) s.tiles[(size_t)y * w + x++] = v;
+      while (iss >> v && x < s.w) s.tiles[(size_t)y * s.w + x++] = v;
     }
     std::getline(in, line);  // ACTORS n
     int n = 0; std::sscanf(line.c_str(), "ACTORS %d", &n);
@@ -224,11 +230,25 @@ struct Player {
   float x = 0, y = 0, vx = 0, vy = 0;
   float spawnX = 0, spawnY = 0;
   bool grounded = false, enteredGoal = false, dead = false, wasInGoal = false;
-  int facing = 1, anim = 0, deadTimer = 0;
+  int facing = 1, anim = 0, deadTimer = 0, warpCd = 0;
   SDL_Color color{255,255,255,255};
 };
 struct Box {
   std::string cls; float x, y, w, h; bool alive = true; float vy = 0;
+};
+
+struct Platform {
+  std::string cls;
+  float x, y, w, h;       // base position (y = surface at dy=0)
+  float range = 0, dy = 0, prevDy = 0, speedF = 1.5f;
+  int phase = 0;
+  float top() const { return y + dy; }
+};
+
+struct StopWatch {
+  ActorDef def;
+  float value = 0;
+  bool frozen = false;
 };
 
 struct Game {
@@ -237,10 +257,17 @@ struct Game {
   std::vector<Box> boxes;                 // PushBox / Block / FallBox
   std::vector<ActorDef> switches, bridges, gates, blinkBlocks;
   std::vector<ActorDef> keys, coins, jumpStands, texts, enemies, thunders;
+  std::vector<ActorDef> warps, darknessRects;
+  std::vector<Platform> platforms;
+  std::vector<StopWatch> stopWatches;
+  bool stopwatchOk = false;
+  bool watchGateKey = false;   // a CoopStopWatch/Judge/Score actor locks the Key
+  float watchTol = 0.4f;       // seconds; from the judge actor's per-count args
+  std::vector<int> switchTimers;  // parallel to switches; DeadSwitch countdown
   std::vector<char> coinTaken;
   bool hasKey = false, stageClear = false;
   int clearTimer = 0, frame = 0, coinsGot = 0, deaths = 0;
-  float camX = 0, camY = 0;
+  float camX = 0, camY = 0, autoCamX = 0;
   std::vector<std::string> pressedSwitches;
 
   static const SDL_Color kPalette[8];
@@ -249,8 +276,10 @@ struct Game {
     st = &s; players.clear(); boxes.clear(); switches.clear(); bridges.clear();
     gates.clear(); blinkBlocks.clear(); keys.clear(); coins.clear();
     jumpStands.clear(); texts.clear(); enemies.clear(); thunders.clear();
+    warps.clear(); darknessRects.clear(); platforms.clear(); switchTimers.clear();
+    stopWatches.clear(); stopwatchOk = false; watchGateKey = false; watchTol = 0.4f;
     hasKey = false; stageClear = false; clearTimer = 0; frame = 0;
-    coinsGot = 0; deaths = 0; pressedSwitches.clear();
+    coinsGot = 0; deaths = 0; pressedSwitches.clear(); autoCamX = 0;
     for (auto& a : s.actors) {
       if (a.cls == "Player" || a.cls == "WarpGunPlayer" || a.cls == "MagnetPlayer" ||
           a.cls == "GuardPlayer" || a.cls == "CollisionChangePlayer" ||
@@ -279,7 +308,52 @@ struct Game {
       else if (a.cls == "Thunder" || a.cls == "EndlessThunder") thunders.push_back(a);
       else if (a.cls == "StepEnemy" || a.cls == "UpDownEnemy" || a.cls == "Ghost" ||
                a.cls == "BowwowEnemy" || a.cls == "LiftGhost") enemies.push_back(a);
-      else if (a.cls == "PushBox") {
+      else if (a.cls == "UpDownLift" || a.cls == "RouletteLift") {
+        // args: (range, ...) — triangular travel from the spawn y.
+        // RouletteLift pairs are cross-linked by name in the scripts;
+        // approximated here as an independent lift (phase-offset).
+        Platform pf; pf.cls = a.cls; pf.x = a.x; pf.y = a.y; pf.w = 96; pf.h = 16;
+        pf.range = a.arg(0, 120);
+        pf.phase = a.cls == "RouletteLift" ? (int)(a.x) % 300 : 0;
+        platforms.push_back(pf);
+      } else if (a.cls == "WeightedLift" || a.cls == "WeightedLiftEx" ||
+                 a.cls == "WeightedLiftEx2" || a.cls == "InvisibleWeightedLift" ||
+                 a.cls == "DarknessWeightedLift") {
+        // WeightedLift/Ex/Ex2 factory (0x1400e2b10): arg0 = travel range,
+        // arg1 = width applied only when > 0 (stage_weight01 has arg1=-2),
+        // Ex arg2 = speed factor. DarknessWeightedLift args: (w, h, range)
+        // and h is the full column height (e.g. 480 in stage_darkness02).
+        Platform pf; pf.cls = a.cls; pf.x = a.x; pf.y = a.y; pf.h = 16;
+        pf.speedF = 1.5f;
+        if (a.cls == "DarknessWeightedLift") {
+          pf.w = a.arg(0) > 16 ? a.arg(0) : 96;
+          float hh = a.arg(1, 16);
+          pf.h = (hh >= 8 && hh <= 2000) ? hh : 16;
+          pf.range = a.args.size() > 2 ? a.arg(2) : a.arg(0);
+        } else {
+          pf.w = a.arg(1, 96) > 0 ? a.arg(1, 96) : 96;
+          pf.range = a.arg(0, 120);
+          if (a.cls != "WeightedLift") {
+            float sf = a.arg(2, 0);  // Ex speed factor (0.4/0.5 in scripts)
+            pf.speedF = (sf > 0.05f && sf <= 4.f) ? sf * 3.f : 1.5f;
+          }
+        }
+        platforms.push_back(pf);
+      } else if (a.cls == "Warp" || a.cls == "WarpAll") {
+        warps.push_back(a);
+      } else if (a.cls == "DarknessRect") {
+        darknessRects.push_back(a);
+      } else if (a.cls == "StopWatch") {
+        StopWatch w; w.def = a; w.value = 0; w.frozen = false;
+        stopWatches.push_back(w);
+      } else if (a.cls == "CoopStopWatch" || a.cls == "StopWatchScore" ||
+                 a.cls == "StopWatchJudge") {
+        // Judge actors: args after x,y are (0, tol[1P], tol[2P], tol[3P], ...)
+        // in seconds (0.40/0.45/0.50 in the scripts). Index by player count.
+        watchGateKey = true;
+        float t = a.arg((size_t)wantPlayers, 0);
+        if (t > 0) watchTol = t;
+      } else if (a.cls == "PushBox") {
         // createTable args: (type, w, h); y is the box bottom (feet line)
         float w = a.arg(1, 32), h = a.arg(2, 32);
         boxes.push_back({a.cls, a.x, a.y - h, w, h, true, 0});
@@ -299,10 +373,11 @@ struct Game {
         float w = a.arg(1, 32), h = a.arg(2, 32);
         boxes.push_back({a.cls, a.x, a.y - h, w, h, true, 0});
       }
-      // All other actor classes (puzzle/battle/net-only variants, Warp zones,
-      // timers, judges...) are parsed but inert in this rebuild; see docs.
+      // All other actor classes (puzzle/battle/net-only variants, timers,
+      // judges...) are parsed but inert in this rebuild; see docs.
     }
     coinTaken.assign(coins.size(), 0);
+    switchTimers.assign(switches.size(), -1);
   }
 
   // solid AABB test against tiles
@@ -332,6 +407,12 @@ struct Game {
       auto& b = boxes[i];
       if ((int)i == ignoreBox || !b.alive) continue;
       if (overlap(b.x, b.y, b.w, b.h)) { if (hitBox) *hitBox = &boxes[i]; return true; }
+    }
+    for (auto& pf : platforms) {
+      if (overlap(pf.x, pf.top(), pf.w, pf.h)) return true;
+    }
+    for (auto& d : darknessRects) {
+      if (overlap(d.x, d.y, d.arg(0, 32), d.arg(1, 32))) return true;
     }
     for (auto& b : bridges) {
       if (!bridgeActive(b)) continue;
@@ -376,6 +457,96 @@ struct Game {
         }
       }
     }
+    if (!stopWatches.empty()) {
+      // Each watch runs in seconds and freezes while its paired
+      // "StopWatch<id>" switch is pressed. Only watches numbered by the
+      // current player count are judged (scripts ship 4/8 watches for
+      // up to 8 slots). OK latches once all judged watches are frozen
+      // within the judge tolerance; stepping off a switch resumes it.
+      int nP = (int)players.size();
+      bool allFrozen = nP > 0;
+      float lo = 1e9f, hi = -1e9f;
+      int judged = 0;
+      for (auto& w : stopWatches) {
+        int wid = std::atoi(w.def.id.c_str());
+        bool participates = (wid <= 0 || wid <= nP);
+        std::string sid = "StopWatch" + w.def.id;
+        w.frozen = participates &&
+            std::find(pressedSwitches.begin(), pressedSwitches.end(), sid) != pressedSwitches.end();
+        if (!participates) continue;
+        ++judged;
+        if (w.frozen) {
+          lo = std::min(lo, w.value);
+          hi = std::max(hi, w.value);
+        } else {
+          w.value += 1.f / 60.f;
+          allFrozen = false;
+        }
+      }
+      if (!stopwatchOk && judged > 0 && allFrozen && (hi - lo) <= watchTol) {
+        stopwatchOk = true;
+        if (snd) snd->coin();
+      }
+    }
+    // moving platforms (lifts): update offsets, carry standing players
+    for (auto& pf : platforms) {
+      pf.prevDy = pf.dy;
+      float newDy = pf.dy;
+      if (pf.cls == "UpDownLift" || pf.cls == "RouletteLift") {
+        float ph = std::fmod((float)(frame + pf.phase), 300.f) / 300.f;
+        float tri = ph < 0.5f ? ph * 2.f : 2.f - ph * 2.f;
+        newDy = pf.range * tri;
+      } else {
+        // weighted: sinks toward range while stood on, springs back when empty
+        bool stood = false;
+        for (auto& pl : players) {
+          if (pl.dead) continue;
+          if (pl.x + kPlayerW > pf.x && pl.x < pf.x + pf.w &&
+              std::abs((pl.y + kPlayerH) - pf.top()) < 18) stood = true;
+        }
+        for (auto& b : boxes) {
+          if (!b.alive) continue;
+          if (b.x + b.w > pf.x && b.x < pf.x + pf.w &&
+              std::abs((b.y + b.h) - pf.top()) < 18) stood = true;
+        }
+        float target = stood ? pf.range : 0.f;
+        float d = target - pf.dy;
+        float stepv = std::max(-pf.speedF, std::min(pf.speedF, d));
+        newDy = pf.dy + stepv;
+      }
+      float delta = newDy - pf.dy;
+      if (delta != 0.f) {
+        for (auto& pl : players) {
+          if (pl.dead) continue;
+          if (pl.x + kPlayerW > pf.x && pl.x < pf.x + pf.w &&
+              std::abs((pl.y + kPlayerH) - pf.top()) < 18) pl.y += delta;
+        }
+        pf.dy = newDy;
+      }
+    }
+    // DeadSwitch countdowns: arg0 = delay in seconds (missing/0 -> 3s).
+    // Stepping on the switch arms it; at expiry whoever is standing on
+    // it dies. (Approximation: SideActionDeadSwitch's update semantics
+    // were not fully recovered; see STATUS.md.)
+    for (size_t si = 0; si < switches.size(); ++si) {
+      if (switches[si].cls != "DeadSwitch") continue;
+      auto& sw = switches[si];
+      auto standingOn = [&](Player& pl) {
+        return !pl.dead && !pl.enteredGoal &&
+               pl.x + kPlayerW > sw.x - 4 && pl.x < sw.x + 36 &&
+               std::abs((pl.y + kPlayerH) - sw.y) < 26;
+      };
+      bool anyOn = false;
+      for (auto& pl : players) if (standingOn(pl)) anyOn = true;
+      if (anyOn && switchTimers[si] < 0) {
+        float sec = sw.arg(0, 3);
+        switchTimers[si] = (int)((sec > 0 ? sec : 3) * 60);
+      }
+      if (switchTimers[si] >= 0 && --switchTimers[si] == 0) {
+        switchTimers[si] = -1;
+        for (auto& pl : players) if (standingOn(pl)) killPlayer(pl, snd);
+      }
+    }
     // boxes physics (gravity only; pushing handled in player move)
     for (auto& b : boxes) {
       if (!b.alive || b.cls == "Block" || b.cls == "BigBox" || b.cls == "SmallBox" ||
@@ -399,7 +570,13 @@ struct Game {
     for (size_t i = 0; i < players.size(); ++i) {
       Player& p = players[i];
       if (p.dead) {
-        if (++p.deadTimer > 45) { p.dead = false; p.x = p.spawnX; p.y = p.spawnY; p.vx = p.vy = 0; }
+        if (++p.deadTimer > 45) {
+          p.dead = false; p.x = p.spawnX; p.y = p.spawnY; p.vx = p.vy = 0;
+          // rewind the auto-scroll camera so a respawn behind it is not
+          // an instant re-kill loop
+          if (st->autoScroll > 0)
+            autoCamX = std::min(autoCamX, std::max(0.f, p.spawnX - 80));
+        }
         continue;
       }
       if (p.enteredGoal) continue;
@@ -471,8 +648,9 @@ struct Game {
           coinTaken[ci] = 1; ++coinsGot; if (snd) snd->coin();
         }
       }
-      // key
-      if (!hasKey) for (auto& k : keys) {
+      // key (locked until the stopwatch judge passes, when the stage
+      // has a CoopStopWatch/StopWatchJudge/StopWatchScore actor)
+      if (!hasKey && (!watchGateKey || stopwatchOk)) for (auto& k : keys) {
         if (p.x + kPlayerW > k.x - 4 && p.x < k.x + 20 && p.y + kPlayerH > k.y - 4 && p.y < k.y + 18) {
           hasKey = true; if (snd) snd->key();
         }
@@ -493,6 +671,26 @@ struct Game {
         }
         p.wasInGoal = inside;
       }
+      // Warp/WarpAll zones: args (zoneW, zoneH, destX, destY, velX, velY).
+      // Zones sit below the map (fall catchers in e.g. stage_jump01) and
+      // destY is typically negative (e.g. -48 = one chip above the map
+      // top): the player re-enters from above the map at destX and falls
+      // in. The trailing velocity args (0,-50 in the scripts) are not
+      // applied as px/frame velocities — that unit does not match the
+      // jumpVelo-scale physics; vy is zeroed instead. WarpAll is treated
+      // like Warp for the entering player (see STATUS.md TODO).
+      if (p.warpCd > 0) --p.warpCd;
+      if (p.warpCd == 0) for (auto& w : warps) {
+        float zw = w.arg(0, 0), zh = w.arg(1, 0), dx = w.arg(2, -1), dy = w.arg(3, -1);
+        if (zw < 4 || zh < 4) continue;
+        if (dx < 0 || dx >= st->w * st->chip) continue;
+        if (dy < -4.f * st->h * st->chip || dy >= (st->h + 1) * st->chip) continue;
+        if (p.x + kPlayerW > w.x && p.x < w.x + zw && p.y + kPlayerH > w.y && p.y < w.y + zh) {
+          p.x = dx; p.y = dy - kPlayerH; p.vx = 0; p.vy = 0; p.warpCd = 60;
+          if (snd) snd->click();
+          break;
+        }
+      }
     }
     // stage clear when every living player entered the goal
     if (!stageClear && !players.empty()) {
@@ -509,6 +707,14 @@ struct Game {
       float sx = 0, sy = 0; int n = 0;
       for (auto& p : players) if (!p.enteredGoal) { sx += p.x; sy += p.y; ++n; }
       if (n) { cx = sx / n + kPlayerW / 2; cy = sy / n + kPlayerH / 2; }
+    }
+    if (st->autoScroll > 0) {
+      autoCamX += st->autoScroll;
+      camX = std::min(autoCamX, std::max(0.f, mw - vw));
+      camY = mh <= vh ? (mh - vh) / 2 : std::max(0.f, std::min(cy - vh / 2, mh - vh));
+      for (auto& pl : players)
+        if (!pl.dead && !pl.enteredGoal && pl.x + kPlayerW < camX - 10) killPlayer(pl, snd);
+      return;
     }
     float tx = st->scrollable ? cx - vw / 2 : (mw - vw) / 2;
     float ty = mh <= vh ? (mh - vh) / 2 : std::min(cy - vh / 2, mh - vh);
@@ -626,6 +832,12 @@ void render(SDL_Renderer* r, Game& g, const std::string& stageLabel) {
     SDL_Rect rc{(int)W2SX(g, x), (int)W2SY(g, y), (int)(w * s.scale), (int)(h * s.scale)};
     SDL_RenderFillRect(r, &rc);
   };
+  // lifts (moving platforms)
+  for (auto& pf : g.platforms) {
+    bool dark = pf.cls == "DarknessWeightedLift";
+    rect(pf.x, pf.top(), pf.w, pf.h, dark ? SDL_Color{110, 90, 150, 255} : SDL_Color{150, 155, 170, 255});
+    rect(pf.x, pf.top(), pf.w, 4, {210, 215, 225, 255});
+  }
   // bridges / blink blocks / gates
   for (auto& b : g.bridges) {
     if (!g.bridgeActive(b)) continue;
@@ -655,6 +867,11 @@ void render(SDL_Renderer* r, Game& g, const std::string& stageLabel) {
   for (auto& sw : g.switches) {
     bool on = std::find(g.pressedSwitches.begin(), g.pressedSwitches.end(), sw.id) != g.pressedSwitches.end();
     rect(sw.x, sw.y - (on ? 6 : 12), 32, on ? 6 : 12, on ? SDL_Color{90,220,110,255} : SDL_Color{220,90,90,255});
+  }
+  for (auto& w : g.stopWatches) {
+    char vb[8]; std::snprintf(vb, sizeof vb, "%02d", (int)w.value);
+    drawText(r, vb, (int)W2SX(g, w.def.x) - 12, (int)W2SY(g, w.def.y), 3,
+             w.frozen ? SDL_Color{90,220,110,255} : SDL_Color{230,230,240,255});
   }
   // jump stands (springs), js.y = base/feet line
   for (auto& js : g.jumpStands) {
@@ -703,14 +920,27 @@ void render(SDL_Renderer* r, Game& g, const std::string& stageLabel) {
     int tw = textW(txt, 3);
     drawText(r, txt, (int)W2SX(g, t.x) - tw / 2, (int)W2SY(g, t.y), 3, {255,255,255,255});
   }
+  // darkness stages: dim the view, cats are drawn lit afterwards
+  if (s.darkness) {
+    SDL_SetRenderDrawColor(r, 5, 5, 18, 72);
+    SDL_Rect full{0, 0, kWinW, kWinH}; SDL_RenderFillRect(r, &full);
+  }
+  for (auto& d : g.darknessRects) {
+    float dw = d.arg(0, 32), dh = d.arg(1, 32);
+    SDL_Rect rc{(int)W2SX(g, d.x), (int)W2SY(g, d.y), (int)(dw * s.scale), (int)(dh * s.scale)};
+    SDL_SetRenderDrawColor(r, 90, 100, 140, 255); SDL_RenderFillRect(r, &rc);
+    SDL_Rect top{rc.x, rc.y, rc.w, 4};
+    SDL_SetRenderDrawColor(r, 210, 220, 245, 255); SDL_RenderFillRect(r, &top);
+  }
   // players
   for (auto& p : g.players) if (!p.enteredGoal) drawCat(r, p, g);
   // HUD
   char buf[128];
-  std::snprintf(buf, sizeof buf, "%s  P%d  COIN %d  KEY %s  TIME %02d:%02d  DEATHS %d",
+  std::snprintf(buf, sizeof buf, "%s  P%d  COIN %d  KEY %s  TIME %02d:%02d  DEATHS %d%s",
                 stageLabel.c_str(), (int)g.players.size(), g.coinsGot,
                 g.hasKey || g.keys.empty() ? "OK" : "--",
-                g.frame / 3600, (g.frame / 60) % 60, g.deaths);
+                g.frame / 3600, (g.frame / 60) % 60, g.deaths,
+                g.stopWatches.empty() ? "" : (g.stopwatchOk ? "  WATCH OK" : "  WATCH --"));
   drawText(r, buf, 12, 10, 3, {255,255,255,255});
   if (g.stageClear) {
     SDL_SetRenderDrawColor(r, 0, 0, 0, 160);
@@ -768,8 +998,10 @@ int selftest(const std::vector<Stage>& stages, const std::string& want,
   float x0 = g.players[0].x, y0 = g.players[0].y;
   bool jumped = false, groundedSeen = false;
   for (int f = 0; f < frames; ++f) {
-    input[0][1] = true;                       // run right
-    input[0][2] = (f % 50) < 8;               // hop periodically
+    for (int i = 0; i < 4; ++i) {               // every cat: run right + hop
+      input[i][1] = true;
+      input[i][2] = (f % 50) < 8;
+    }
     if (g.players[0].vy < -5) jumped = true;
     if (g.players[0].grounded) groundedSeen = true;
     g.step(input, nullptr);
@@ -783,6 +1015,42 @@ int selftest(const std::vector<Stage>& stages, const std::string& want,
               (int)g.stageClear, g.frame);
   bool moved = std::abs(p.x - x0) > 20.f;
   return (moved && (groundedSeen || jumped || g.coinsGot > 0)) ? 0 : 1;
+}
+
+struct SaveData {
+  int players = 2;
+  std::map<std::string, int> bestCoins;
+  std::map<std::string, bool> cleared;
+};
+// Save file lives in ./save/ relative to the working directory
+// (run from the repo root, as `make run` does).
+const char* kSavePath = "save/rebuild.sav";
+
+SaveData loadSave() {
+  SaveData s;
+  std::ifstream in(kSavePath);
+  std::string line;
+  while (std::getline(in, line)) {
+    std::istringstream iss(line);
+    std::string key, val; iss >> key >> val;
+    if (key == "players") s.players = std::max(1, std::min(4, std::atoi(val.c_str())));
+    else if (key == "cleared") s.cleared[val] = true;
+    else if (key == "coins") {
+      std::string nm; int n = 0; iss >> nm >> n;
+      if (!nm.empty()) s.bestCoins[nm] = n;
+    }
+  }
+  return s;
+}
+
+void storeSave(const SaveData& s) {
+  std::error_code ec;
+  std::filesystem::create_directories("save", ec);
+  std::ofstream out(kSavePath);
+  if (!out) return;
+  out << "players " << s.players << "\n";
+  for (auto& kv : s.cleared) if (kv.second) out << "cleared " << kv.first << "\n";
+  for (auto& kv : s.bestCoins) out << "coins " << kv.first << " " << kv.second << "\n";
 }
 
 int runGame(const std::vector<Stage>& stages) {
@@ -815,11 +1083,18 @@ int runGame(const std::vector<Stage>& stages) {
   }
   if (playable.empty()) { std::fprintf(stderr, "no playable stages\n"); return 1; }
 
+  SaveData save = loadSave();
   enum Mode { MENU, GAME } mode = MENU;
-  int sel = 0, wantPlayers = 2, stageIdx = 0;
+  int sel = 0, wantPlayers = save.players, stageIdx = 0;
+  for (int i = 0; i < (int)playable.size(); ++i)
+    if (!save.cleared[playable[i]->name]) { sel = i; break; }
   Game g; bool running = true, prevConfirm = false, prevCycle = false, prevUp = false, prevDown = false;
+  bool clearRecorded = false;
   auto startStage = [&](int idx) {
     stageIdx = idx; g.load(*playable[idx], wantPlayers); mode = GAME;
+    clearRecorded = false;
+    save.players = wantPlayers;
+    storeSave(save);
   };
   while (running) {
     SDL_Event ev;
@@ -845,6 +1120,7 @@ int runGame(const std::vector<Stage>& stages) {
         std::string nm = playable[i]->name;
         SDL_Color c = i == sel ? SDL_Color{255, 230, 90, 255} : SDL_Color{200, 200, 210, 255};
         if (i == sel) drawText(r, ">", 300, 250 + (i - page * per) * 30, 4, c);
+        if (save.cleared[nm]) nm += " *";
         drawText(r, nm, 340, 250 + (i - page * per) * 30, 4, c);
       }
       drawText(r, "UP/DOWN SELECT  ENTER START  ESC QUIT", 320, 680, 3, {170,170,180,255});
@@ -864,6 +1140,13 @@ int runGame(const std::vector<Stage>& stages) {
         input[i][0] = in.left[i]; input[i][1] = in.right[i]; input[i][2] = in.jump[i];
       }
       g.step(input, &snd);
+      if (g.stageClear && !clearRecorded) {
+        clearRecorded = true;
+        save.cleared[playable[stageIdx]->name] = true;
+        save.bestCoins[playable[stageIdx]->name] =
+            std::max(save.bestCoins[playable[stageIdx]->name], g.coinsGot);
+        storeSave(save);
+      }
       if (g.stageClear && g.clearTimer > 150)
         startStage((stageIdx + 1) % (int)playable.size());
     }

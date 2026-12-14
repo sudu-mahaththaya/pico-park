@@ -128,6 +128,8 @@ def parse_stage(path):
         if obj and ".map" in (obj or ""): pass
         props[key] = val
         env[key] = val
+    dm = re.search(r"\bisDarkness\s*=\s*([0-9.]+)", text)
+    if dm: props["isDarkness"] = float(dm.group(1))
     # authoritative map fields
     def field(pat, default=None):
         mm = re.search(pat, text)
@@ -209,6 +211,11 @@ def parse_stage(path):
         "limitPlayer": int(props.get("limitPlayer", 0)),
         "scale": props.get("scale", 1.0),
         "jumpVelo": props.get("jumpVelo", -17.0),
+        # SideActionStage ctor (0x1400ea9e0): mode=2 (true auto-scroll) only
+        # when .autoScroll != 0; .autoScrollSpeed alone (e.g. stage_jump05)
+        # does NOT enable it. Emit the speed only in auto-scroll stages.
+        "autoScroll": props.get("autoScrollSpeed", 0.0) if props.get("autoScroll") else 0.0,
+        "isDarkness": int(props.get("isDarkness", 0) or 0),
         "w": mp_w, "h": mp_h, "chip": chip,
         "chips_colmajor": [CHIPS[t] for t in toks],
         "actors": actors,
@@ -234,7 +241,7 @@ def main():
         f.write(f"# stages: {len(converted)}\n")
         for s in converted:
             f.write(f"STAGE {s['name']} {s['type']} {s['scrollable']} {s['limitPlayer']} "
-                    f"{s['scale']:g} {s['jumpVelo']:g} {s['w']} {s['h']} {s['chip']}\n")
+                    f"{s['scale']:g} {s['jumpVelo']:g} {s['w']} {s['h']} {s['chip']} {s['autoScroll']:g} {s['isDarkness']}\n")
             f.write("MAP\n")
             for y in range(s["h"]):
                 row = [s["chips_colmajor"][x*s["h"]+y] for x in range(s["w"])]
