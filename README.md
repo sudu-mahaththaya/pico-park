@@ -63,4 +63,17 @@ into the goal door. Coins are optional collectibles.
 - `docs/REVERSE_ENGINEERING.md` — REA/Ghidra evidence & derivations
 - `STATUS.md` — what was done, what's verified, what's left (TODO)
 
+## Follow-up: the new Rust game
+
+This repo now serves as the **reference pack** for a new, original
+game: [`docs/REFERENCE_FOR_NEW_GAME.md`](docs/REFERENCE_FOR_NEW_GAME.md)
+distils the data formats, physics constants, mechanic catalogue and
+pitfalls found here, and `/home/kdx/Project/pico-park-reference.tar.gz`
+is a clean source archive of this repo at HEAD. The new game —
+**HopSquad**, a cross-platform (Windows/macOS/Linux/mobile/web)
+party platformer in Rust with online host/join and automatic host
+migration — lives in the sibling folder `../pico-park-rust` and at
+https://github.com/sudu-mahaththaya/hop-squad. It shares no content
+with this reference; only the engineering lessons carried over.
+
 Created in DeepAI Code.
